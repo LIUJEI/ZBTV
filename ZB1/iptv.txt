@@ -1,9 +1,9 @@
 # ZB1 直播源（scripts/update_zb1.py 自动生成）
-# 数据来源：源站 https://kakaxi.indevs.in/iptv.txt
+
 # 本次检测 3207 条，可用 2381 条，失效 826 条 2026-12-21 04:26:17
 
 更新时间,#genre#
-2026-12-20 23:46:05,http://kakaxi.indevs.in/LOGO/Disclaimer.mp4
+2026-12-20 23:46:05,http://ali-xwl.cztv.com/live/channel011080Pnew.m3u8$4K
 
 央视频道,#genre#
 CCTV1,http://123.112.210.241:4022/rtp/239.3.1.129:8008$北京联通11
