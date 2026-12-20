@@ -21,6 +21,11 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:  # 计划任务里 stdout 是 GBK，避免中文/emoji 打印时报 UnicodeEncodeError
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 from build import parse_txt  # noqa: E402
 from check_live import probe  # noqa: E402
 

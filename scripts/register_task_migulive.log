@@ -1,0 +1,10 @@
+﻿2026-12-21 04:47:44 start, bat=D:\编译\ZBTV\scripts\run_update_migulive.cmd exists=True
+DAILY rc=0 out=成功: 成功创建计划任务 "ZBTV_MiguLive_AutoUpdate"。
+ONLOGON rc=0 out=成功: 成功创建计划任务 "ZBTV_MiguLive_OnLogon"。
+
+TaskName                 State
+--------                 -----
+ZBTV_MiguLive_AutoUpdate Ready
+ZBTV_MiguLive_OnLogon    Ready
+
+
