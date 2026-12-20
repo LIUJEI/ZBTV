@@ -1,0 +1,22 @@
+# ZBTV 主直播源（TVBox txt 格式）
+# 格式：分类名,#genre#   下面每行：频道名,播放地址
+# 可用 scripts/build.py 从 sources/ 合并生成，或手动编辑
+# 注释行以 # 开头，TVBox 会忽略
+
+央视,#genre#
+
+卫视,#genre#
+
+地方,#genre#
+
+港澳台,#genre#
+
+影视,#genre#
+
+体育,#genre#
+
+纪录,#genre#
+
+少儿,#genre#
+
+音乐,#genre#

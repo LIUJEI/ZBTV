@@ -1,0 +1,12 @@
+{
+  "primary": "https://epg.112114.xyz/pp.xml",
+  "backup": [
+    "https://epg.112114.xyz/pp.xml",
+    "https://raw.githubusercontent.com/LIUJEI/ZBTV/main/epg/epg.xml"
+  ],
+  "update": {
+    "cron": "每天 06:00",
+    "script": "scripts/fetch_epg.py"
+  },
+  "note": "epg.xml 由 scripts/fetch_epg.py 从 primary 拉取并本地化，TVBox 直播接口里的 epg 字段优先指向 raw 地址以规避源站限流"
+}
