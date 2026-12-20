@@ -5,5 +5,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 update.log
-.last_run
+update_zb2.log
+.last_run_*
 scripts/register_task.log
