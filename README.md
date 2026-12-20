@@ -18,6 +18,7 @@ ZBTV/
 ├─ scripts/
 │  ├─ build.py        合并 sources/ 下的源，去重后生成 live.txt 与 live.m3u
 │  ├─ check_live.py   并发检测频道可用性，可写回只保留可用频道
+│  ├─ sort_by_speed.py 测速排序，每个频道只留最快的 N 条线路
 │  └─ fetch_epg.py    抓取 EPG 节目单
 └─ sources/           原始源文件放这里（可多份 txt / m3u，build.py 自动合并）
 ```
@@ -54,6 +55,9 @@ python scripts\check_live.py
 
 # 3. 检测并把失效频道剔除后写回 live.txt
 python scripts\check_live.py --write
+
+# 3.5 测速：每个频道只保留最快的 3 条线路（默认处理 📡IPV6频道 分类）
+python scripts\sort_by_speed.py --top 3
 
 # 4. 更新 EPG 节目单
 python scripts\fetch_epg.py
