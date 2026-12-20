@@ -64,3 +64,24 @@ python scripts\fetch_epg.py
 ```
 
 检测和合并完成后提交推送即可，播放器订阅的 raw 地址会跟随更新。
+
+## 自动更新（ZB1 源）
+
+Windows 计划任务每天自动拉取源站、剔除失效线路并推送：
+
+- `ZBTV_ZB1_AutoUpdate`：每天 06:00 运行
+- `ZBTV_ZB1_OnLogon`：每次登录后 5 分钟运行
+- 两个任务共用 `.last_run` 标记，**每天最多执行一次**
+- 源站 `https://kakaxi.indevs.in/iptv.txt` 拉取失败时自动回退本地文件，不会中断
+- 某频道全部线路失效时保底保留原有 2 条，避免频道消失
+- 运行日志：仓库根目录 `update.log`
+
+手动执行一次（不依赖任务计划）：
+
+```powershell
+python scripts\update_zb1.py --push
+```
+
+只想检测本地文件、不访问源站：`python scripts\update_zb1.py --offline`
+
+重新注册计划任务（需管理员，右键 `scripts\register_task.ps1` 用 PowerShell 运行）。
