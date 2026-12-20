@@ -159,6 +159,8 @@ def main():
     args = ap.parse_args()
 
     out = Path(args.out)
+    if not out.is_absolute():
+        out = ROOT / out
     stamp = ROOT / f".last_run_{out.stem}"
     if args.skip_if_today and stamp.exists():
         if stamp.read_text(encoding="utf-8").strip() == datetime.now().strftime("%Y-%m-%d"):
