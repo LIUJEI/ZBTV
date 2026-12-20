@@ -65,23 +65,35 @@ python scripts\fetch_epg.py
 
 检测和合并完成后提交推送即可，播放器订阅的 raw 地址会跟随更新。
 
-## 自动更新（ZB1 源）
+## 自动更新
 
-Windows 计划任务每天自动拉取源站、剔除失效线路并推送：
+两个源各配了一对 Windows 计划任务，每天最多执行一次：
 
-- `ZBTV_ZB1_AutoUpdate`：每天 06:00 运行
-- `ZBTV_ZB1_OnLogon`：每次登录后 5 分钟运行
-- 两个任务共用 `.last_run` 标记，**每天最多执行一次**
-- 源站 `https://kakaxi.indevs.in/iptv.txt` 拉取失败时自动回退本地文件，不会中断
-- 某频道全部线路失效时保底保留原有 2 条，避免频道消失
-- 运行日志：仓库根目录 `update.log`
+| 源文件 | 每天定时 | 登录后 | 更新方式 | 日志 |
+|---|---|---|---|---|
+| `ZB1/iptv.txt` | 06:00 | 5 分钟 | 拉取源站 + 探活过滤 | `update.log` |
+| `ZB2/migu.txt` | 06:10 | 7 分钟 | 本地探活过滤（无源站） | `update_zb2.log` |
 
-手动执行一次（不依赖任务计划）：
+- 任务名：`ZBTV_ZB1_AutoUpdate` / `ZBTV_ZB1_OnLogon`、`ZBTV_ZB2_AutoUpdate` / `ZBTV_ZB2_OnLogon`
+- 每个源独立标记文件 `.last_run_iptv`、`.last_run_migu`，当天已跑过就跳过
+- ZB1 源站拉取失败时自动回退本地文件；两个源都在某频道全部失效时保底保留 2 条
+- 自动提交推送，推送前先 `pull --rebase`，避免远程有新提交导致失败
+
+手动执行：
 
 ```powershell
+# ZB1：拉源站 + 探活 + 推送
 python scripts\update_zb1.py --push
+
+# ZB2：只探活本地文件 + 推送
+python scripts\update_zb1.py --out ZB2\migu.txt --offline --push
+
+# 只想看结果不推送，去掉 --push 即可
 ```
 
-只想检测本地文件、不访问源站：`python scripts\update_zb1.py --offline`
+重新注册计划任务（需管理员，右键对应 ps1 用 PowerShell 运行）：
+`scripts\register_task.ps1`（ZB1）、`scripts\register_task_zb2.ps1`（ZB2）。
 
-重新注册计划任务（需管理员，右键 `scripts\register_task.ps1` 用 PowerShell 运行）。
+注意：ZB2 的咪咕链接带时效 token，过期后只能被剔除、无法自动补新，源会逐步变少；
+需要补新链接时得重新生成 migu.txt 再放入 `ZB2/`。
+
