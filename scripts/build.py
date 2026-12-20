@@ -64,14 +64,12 @@ def load_sources():
 
 
 def dedupe(items):
-    """同分类内按频道名去重，全局按地址去重，保留首次出现顺序。"""
-    seen_url, seen_name, out = set(), set(), []
+    """全局按地址去重，保留同名频道的多条线路，按首次出现顺序输出。"""
+    seen_url, out = set(), []
     for grp, name, url in items:
-        key = (grp, name)
-        if url in seen_url or key in seen_name:
+        if url in seen_url:
             continue
         seen_url.add(url)
-        seen_name.add(key)
         out.append((grp, name, url))
     return out
 
