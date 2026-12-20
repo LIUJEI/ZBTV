@@ -31,12 +31,14 @@ def parse_txt(path):
     return groups
 
 
-def probe(item):
+def probe(item, timeout=TIMEOUT):
     grp, name, url = item
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    # 地址末尾的 $线路名 是 TVBox 标注，不属于真实 URL，请求前必须去掉
+    real = url.split("$")[0]
+    req = urllib.request.Request(real, headers={"User-Agent": UA})
     start = time.time()
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             # 只读少量数据，避免把整个直播流拉下来
             resp.read(2048)
             return grp, name, url, True, f"HTTP {resp.status}", time.time() - start
