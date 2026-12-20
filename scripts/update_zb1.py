@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,7 +39,14 @@ def main():
     ap.add_argument("--timeout", type=float, default=4.0)
     ap.add_argument("--offline", action="store_true", help="强制只用本地文件，不访问源站")
     ap.add_argument("--push", action="store_true", help="完成后自动提交推送")
+    ap.add_argument("--skip-if-today", action="store_true", help="当天已运行过则跳过")
     args = ap.parse_args()
+
+    if args.skip_if_today:
+        stamp = ROOT / ".last_run"
+        if stamp.exists() and stamp.read_text(encoding="utf-8").strip() == datetime.now().strftime("%Y-%m-%d"):
+            print("今天已经运行过，跳过")
+            return 0
 
     out = Path(args.out)
     source = f"源站 {args.url}"
@@ -120,6 +128,7 @@ def main():
 
     out.write_text("\n".join(lines), encoding="utf-8")
     print(f"已写入 {out}，共 {total} 条（其中整频道失效保底保留 {rescue} 条）")
+    (ROOT / ".last_run").write_text(datetime.now().strftime("%Y-%m-%d"), encoding="utf-8")
 
     if args.push:
         cmds = [

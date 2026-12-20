@@ -7,7 +7,7 @@ $xml = @"
 <?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
-    <Description>每天拉取 kakaxi 直播源，剔除失效线路后推送 ZBTV 仓库</Description>
+    <Description>每天 06:00 或登录后 5 分钟拉取 kakaxi 直播源，剔除失效线路后推送 ZBTV 仓库；每天最多跑一次</Description>
   </RegistrationInfo>
   <Triggers>
     <CalendarTrigger>
@@ -17,6 +17,10 @@ $xml = @"
         <DaysInterval>1</DaysInterval>
       </ScheduleByDay>
     </CalendarTrigger>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+      <Delay>PT5M</Delay>
+    </LogonTrigger>
   </Triggers>
   <Settings>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
