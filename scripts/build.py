@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "sources"
 OUT_TXT = ROOT / "live" / "live.txt"
 OUT_M3U = ROOT / "live" / "live.m3u"
-M3U_EPG = "https://epg.112114.xyz/pp.xml"
+M3U_EPG = "https://raw.githubusercontent.com/fanmingming/live/main/e.xml"
 
 
 def parse_txt(text):

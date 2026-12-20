@@ -1,12 +1,12 @@
 {
-  "primary": "https://epg.112114.xyz/pp.xml",
+  "primary": "https://raw.githubusercontent.com/fanmingming/live/main/e.xml",
   "backup": [
-    "https://epg.112114.xyz/pp.xml",
-    "https://raw.githubusercontent.com/LIUJEI/ZBTV/main/epg/epg.xml"
+    "https://cdn.jsdelivr.net/gh/fanmingming/live@main/e.xml",
+    "https://epg.pw/xmltv/epg_CN.xml"
   ],
   "update": {
     "cron": "每天 06:00",
     "script": "scripts/fetch_epg.py"
   },
-  "note": "epg.xml 由 scripts/fetch_epg.py 从 primary 拉取并本地化，TVBox 直播接口里的 epg 字段优先指向 raw 地址以规避源站限流"
+  "note": "primary 为 fanmingming/live 维护的国内 EPG，体积约 7MB；epg.xml 是本地化副本，由 fetch_epg.py 从 primary 拉取"
 }
