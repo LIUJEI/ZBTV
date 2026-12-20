@@ -67,16 +67,17 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-两个源各配了一对 Windows 计划任务，每天最多执行一次：
+三个源各配了一对 Windows 计划任务，每天最多执行一次：
 
 | 源文件 | 每天定时 | 登录后 | 更新方式 | 日志 |
 |---|---|---|---|---|
 | `ZB1/iptv.txt` | 06:00 | 5 分钟 | 拉取源站 + 探活过滤 | `update.log` |
 | `ZB2/migu.txt` | 06:10 | 7 分钟 | 拉取 52TOP 源站 + 探活过滤 | `update_zb2.log` |
+| `live/live.txt` 的 `📡咪咕頻道` | 06:20 | 9 分钟 | 拉 52TOP 咪咕源替换该分类，再重建 live.txt/live.m3u | `update_migulive.log` |
 
-- 任务名：`ZBTV_ZB1_AutoUpdate` / `ZBTV_ZB1_OnLogon`、`ZBTV_ZB2_AutoUpdate` / `ZBTV_ZB2_OnLogon`
-- 每个源独立标记文件 `.last_run_iptv`、`.last_run_migu`，当天已跑过就跳过
-- ZB1 源站 `https://kakaxi.indevs.in/iptv.txt`、ZB2 源站 `http://www.52top.com.cn:678/downloads/migu.txt`，拉取失败时都自动回退本地文件；两个源都在某频道全部失效时保底保留 2 条
+- 任务名：`ZBTV_ZB1_*`、`ZBTV_ZB2_*`、`ZBTV_MiguLive_*`（各有 AutoUpdate 和 OnLogon 两个）
+- 每个源独立标记文件 `.last_run_iptv`、`.last_run_migu`、`.last_run_migulive`，当天已跑过就跳过
+- ZB1 源站 `https://kakaxi.indevs.in/iptv.txt`、ZB2 与咪咕分类共用源站 `http://www.52top.com.cn:678/downloads/migu.txt`，拉取失败时都自动回退本地文件；某频道全部失效时保底保留 2 条
 - 自动提交推送，推送前先 `pull --rebase`，避免远程有新提交导致失败
 
 手动执行：
@@ -88,11 +89,14 @@ python scripts\update_zb1.py --push
 # ZB2：拉 52TOP 源站 + 探活 + 推送
 python scripts\update_zb1.py --out ZB2\migu.txt --url http://www.52top.com.cn:678/downloads/migu.txt --push
 
+# live.txt 的咪咕分类：换源 + 重建 + 推送
+python scripts\update_migu_live.py --push
+
 # 只想看结果不推送，去掉 --push 即可；只测本地文件加 --offline
 ```
 
 重新注册计划任务（需管理员，右键对应 ps1 用 PowerShell 运行）：
-`scripts\register_task.ps1`（ZB1）、`scripts\register_task_zb2.ps1`（ZB2）。
+`scripts\register_task.ps1`（ZB1）、`scripts\register_task_zb2.ps1`（ZB2）、`scripts\register_task_migulive.ps1`（咪咕分类）。
 
 注意：ZB2 的咪咕播放链接带时效 token，只能靠源站更新换代；若源站停更，链接过期后会被逐步剔除而无法补新。
 
