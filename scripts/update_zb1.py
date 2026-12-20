@@ -36,17 +36,25 @@ def main():
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--workers", type=int, default=64)
     ap.add_argument("--timeout", type=float, default=4.0)
-    ap.add_argument("--offline", action="store_true", help="不下载，直接检测本地文件")
+    ap.add_argument("--offline", action="store_true", help="强制只用本地文件，不访问源站")
     ap.add_argument("--push", action="store_true", help="完成后自动提交推送")
     args = ap.parse_args()
 
     out = Path(args.out)
+    source = f"源站 {args.url}"
     if args.offline:
         text = out.read_text(encoding="utf-8-sig", errors="ignore")
-        print(f"离线模式，读取本地 {out}")
+        print(f"读取本地 {out}")
+        source = "本地文件（--offline）"
     else:
-        print(f"下载 {args.url}")
-        text = download(args.url)
+        # 优先用源站最新内容；源站不可用时回退本地文件，保证自动更新不中断
+        try:
+            print(f"下载 {args.url}")
+            text = download(args.url)
+        except Exception as e:
+            print(f"源站不可用（{type(e).__name__}: {e}），回退本地文件")
+            text = out.read_text(encoding="utf-8-sig", errors="ignore")
+            source = "本地文件（源站不可用，已回退）"
 
     items = parse_txt(text)
     if not items:
@@ -72,20 +80,37 @@ def main():
     kept = {}
     for grp, name, url, ok, _, _ in alive:
         kept.setdefault(grp, set()).add((name, url))
+    alive_names = {(r[0], r[1]) for r in alive}
 
     lines = [
-        f"# ZB1 直播源（scripts/update_zb1.py 生成）",
-        f"# 源站 {args.url}",
-        f"# 本次检测 {len(check)} 条，保留 {len(alive)} 条，剔除 {len(dead)} 条 {time.strftime('%Y-%m-%d %H:%M:%S')}",
+        "# ZB1 直播源（scripts/update_zb1.py 自动生成）",
+        f"# 数据来源：{source}",
+        f"# 本次检测 {len(check)} 条，可用 {len(alive)} 条，失效 {len(dead)} 条 {time.strftime('%Y-%m-%d %H:%M:%S')}",
         "",
     ]
     total = 0
+    rescue = 0
     for grp in order:
         rows = groups[grp]
         if grp in SKIP_GROUPS:
             keep_rows = rows
         else:
             keep_rows = [(n, u) for n, u in rows if (n, u) in kept.get(grp, set())]
+            # 整个频道全部失效时保留原有前 2 条，避免频道彻底消失
+            dead_names = []
+            for n, _ in rows:
+                if (grp, n) not in alive_names and n not in dead_names:
+                    dead_names.append(n)
+            for n in dead_names:
+                cnt = 0
+                for n2, u2 in rows:
+                    if n2 == n and cnt < 2:
+                        keep_rows.append((n2, u2))
+                        cnt += 1
+                        rescue += 1
+            if dead_names:
+                order_idx = {row: i for i, row in enumerate(rows)}
+                keep_rows.sort(key=lambda x: order_idx.get(x, 0))
         if not keep_rows:
             continue
         lines.append(f"{grp},#genre#")
@@ -94,7 +119,7 @@ def main():
         total += len(keep_rows)
 
     out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"已写入 {out}，共 {total} 条")
+    print(f"已写入 {out}，共 {total} 条（其中整频道失效保底保留 {rescue} 条）")
 
     if args.push:
         cmds = [
