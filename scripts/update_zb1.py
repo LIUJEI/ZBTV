@@ -135,12 +135,15 @@ def main():
             ["git", "add", "-A"],
             ["git", "-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com",
              "commit", "-m", f"自动更新 ZB1 直播源：保留 {len(alive)} 条可用线路"],
+            ["git", "pull", "--rebase", "origin", "main"],
             ["git", "push", "origin", "main"],
         ]
         for c in cmds:
             r = subprocess.run(c, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="ignore")
             print(f"$ {' '.join(c[:4])} -> {r.returncode}")
             if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr):
+                if c[1] == "pull":
+                    subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
                 print((r.stdout + r.stderr)[-500:])
                 return 1
     return 0
