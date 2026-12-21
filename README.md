@@ -67,12 +67,13 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-两个分类都由 GitHub Actions 自动更新，本机不再需要任何计划任务：
+三个分类都由 GitHub Actions 自动更新，本机不再需要任何计划任务：
 
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
 | `📡IPV4频道` | `update-ipv4.yml` | 每天北京时间 06:10 | kakaxi 源 + 频道名规范化 + ts 片段测速 |
 | `📡咪咕頻道` | `update-migu.yml` | 每天 4 次（北京 08:15/14:15/20:15/02:15） | 拉 TVBox_live 滚更源，直接替换该分类线路 |
+| `📡神马頻道` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
 
 `📡IPV4频道` 不走本机任务，由 GitHub Actions 每天北京时间 06:10 自动更新（`.github/workflows/update-ipv4.yml`）：
 
@@ -93,9 +94,26 @@ kakaxi 源（央视频道/卫视频道/数字频道）
 
 `📡IPV4频道` 分类已把原 `ZB1/iptv.txt` 的频道合并进来（按 url 去重、只保留探活通过的线路），该文件与它的自动更新均已移除。
 
+`📡神马頻道` 由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
+
+```
+神马99直播源（央视频道 + 卫视频道，源站按 GBK/UTF-8 自动识别）
+  → 按 url 去重
+  → 跟随 302 到真实 CDN，取 m3u8 首个分片实测速度
+  → 首次失败的线路低并发复核一轮，整频道全失效时保底保留源码 2 条
+  → 整组替换 📡神马頻道，重建后自动推送
+```
+
+- 源站：`http://smzb.bypbwxx.top/zhibo/shengma/神马99直播.txt`，该文件的 token 会轮换，旧 token 一律返回 403，所以必须定时重拉
+- 源站按 IP 限速，探活并发过高会误杀可用线路，脚本默认 8 并发、失败再复核；可用率低于 50% 时判定为探测环境异常，回退成直接采用源站全部链接
+- 源站实测约 6 成线路可用，失效线路不写入，避免播放器乱跳
+
 手动执行（本机）：
 
 ```powershell
+# 神马分类：拉最新 token + 测速 + 重建 + 推送
+python scripts\update_shenma.py --push
+
 # 咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送
 python scripts\update_migu_live.py --push
 
@@ -107,5 +125,5 @@ python scripts\update_ipv4.py --push
 
 手动触发云端更新：仓库 Actions 页面选对应工作流 → Run workflow。
 
-注意：live.txt 的咪咕播放链接带时效 token，依赖 TVBox_live 持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
+注意：live.txt 的咪咕、神马播放链接都带时效 token，依赖对方源站持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
 

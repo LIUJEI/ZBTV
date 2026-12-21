@@ -10,11 +10,11 @@ https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 # ===== 📡神马頻道 =====
 
 #EXTINF:-1 tvg-name="CCTV1" group-title="📡神马頻道",CCTV1
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=dcc78f8ef8a7189a84dd0f1fd72dce&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=dcc78f8ef8a7189a84dd0f1fd72dce&i=2
 #EXTINF:-1 tvg-name="CCTV1" group-title="📡神马頻道",CCTV1
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=dcc78f8ef8a7189a84dd0f1fd72dce&i=1
 #EXTINF:-1 tvg-name="CCTV1" group-title="📡神马頻道",CCTV1
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=dcc78f8ef8a7189a84dd0f1fd72dce&i=2
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=dcc78f8ef8a7189a84dd0f1fd72dce&i=0
 #EXTINF:-1 tvg-name="CCTV2" group-title="📡神马頻道",CCTV2
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3674df747f9a891d3955f19cd747e6&i=0
 #EXTINF:-1 tvg-name="CCTV2" group-title="📡神马頻道",CCTV2
@@ -22,77 +22,77 @@ http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3674df747f9a891d3955f19c
 #EXTINF:-1 tvg-name="CCTV2" group-title="📡神马頻道",CCTV2
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3674df747f9a891d3955f19cd747e6&i=2
 #EXTINF:-1 tvg-name="CCTV3" group-title="📡神马頻道",CCTV3
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3a7955c11152235b88b9ff9658b6c9&i=0
-#EXTINF:-1 tvg-name="CCTV3" group-title="📡神马頻道",CCTV3
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3a7955c11152235b88b9ff9658b6c9&i=1
 #EXTINF:-1 tvg-name="CCTV3" group-title="📡神马頻道",CCTV3
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3a7955c11152235b88b9ff9658b6c9&i=0
+#EXTINF:-1 tvg-name="CCTV3" group-title="📡神马頻道",CCTV3
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3a7955c11152235b88b9ff9658b6c9&i=2
-#EXTINF:-1 tvg-name="CCTV4" group-title="📡神马頻道",CCTV4
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=5e9a6f3d0734ab9a55a6765a5eddfb&i=0
 #EXTINF:-1 tvg-name="CCTV4" group-title="📡神马頻道",CCTV4
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=5e9a6f3d0734ab9a55a6765a5eddfb&i=1
 #EXTINF:-1 tvg-name="CCTV4" group-title="📡神马頻道",CCTV4
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=5e9a6f3d0734ab9a55a6765a5eddfb&i=2
+#EXTINF:-1 tvg-name="CCTV4" group-title="📡神马頻道",CCTV4
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=5e9a6f3d0734ab9a55a6765a5eddfb&i=0
+#EXTINF:-1 tvg-name="CCTV5" group-title="📡神马頻道",CCTV5
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=26b1d6a4d235d9cb21b73bb3c479b6&i=2
 #EXTINF:-1 tvg-name="CCTV5" group-title="📡神马頻道",CCTV5
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=26b1d6a4d235d9cb21b73bb3c479b6&i=0
 #EXTINF:-1 tvg-name="CCTV5" group-title="📡神马頻道",CCTV5
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=26b1d6a4d235d9cb21b73bb3c479b6&i=1
-#EXTINF:-1 tvg-name="CCTV5" group-title="📡神马頻道",CCTV5
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=26b1d6a4d235d9cb21b73bb3c479b6&i=2
 #EXTINF:-1 tvg-name="CCTV5+" group-title="📡神马頻道",CCTV5+
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=bed65dc63d3afb2fb8a00a0905a471&i=0
 #EXTINF:-1 tvg-name="CCTV5+" group-title="📡神马頻道",CCTV5+
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=bed65dc63d3afb2fb8a00a0905a471&i=1
-#EXTINF:-1 tvg-name="CCTV5+" group-title="📡神马頻道",CCTV5+
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=bed65dc63d3afb2fb8a00a0905a471&i=2
+#EXTINF:-1 tvg-name="CCTV5+" group-title="📡神马頻道",CCTV5+
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=bed65dc63d3afb2fb8a00a0905a471&i=1
 #EXTINF:-1 tvg-name="CCTV6" group-title="📡神马頻道",CCTV6
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=066d6bdf345575e0a1d0adf48ee273&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=066d6bdf345575e0a1d0adf48ee273&i=2
 #EXTINF:-1 tvg-name="CCTV6" group-title="📡神马頻道",CCTV6
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=066d6bdf345575e0a1d0adf48ee273&i=1
 #EXTINF:-1 tvg-name="CCTV6" group-title="📡神马頻道",CCTV6
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=066d6bdf345575e0a1d0adf48ee273&i=2
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=066d6bdf345575e0a1d0adf48ee273&i=0
 #EXTINF:-1 tvg-name="CCTV7" group-title="📡神马頻道",CCTV7
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=17f826b63e8c3ce3298f1e55304499&i=0
 #EXTINF:-1 tvg-name="CCTV7" group-title="📡神马頻道",CCTV7
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=17f826b63e8c3ce3298f1e55304499&i=1
-#EXTINF:-1 tvg-name="CCTV7" group-title="📡神马頻道",CCTV7
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=17f826b63e8c3ce3298f1e55304499&i=2
+#EXTINF:-1 tvg-name="CCTV7" group-title="📡神马頻道",CCTV7
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=17f826b63e8c3ce3298f1e55304499&i=1
+#EXTINF:-1 tvg-name="CCTV8" group-title="📡神马頻道",CCTV8
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=136701b9583f0573fa9e1a58486f52&i=2
 #EXTINF:-1 tvg-name="CCTV8" group-title="📡神马頻道",CCTV8
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=136701b9583f0573fa9e1a58486f52&i=0
 #EXTINF:-1 tvg-name="CCTV8" group-title="📡神马頻道",CCTV8
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=136701b9583f0573fa9e1a58486f52&i=1
-#EXTINF:-1 tvg-name="CCTV8" group-title="📡神马頻道",CCTV8
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=136701b9583f0573fa9e1a58486f52&i=2
-#EXTINF:-1 tvg-name="CCTV9" group-title="📡神马頻道",CCTV9
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=a94cfbfbbf0ad00334d4ff826fbeea&i=0
 #EXTINF:-1 tvg-name="CCTV9" group-title="📡神马頻道",CCTV9
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=a94cfbfbbf0ad00334d4ff826fbeea&i=1
 #EXTINF:-1 tvg-name="CCTV9" group-title="📡神马頻道",CCTV9
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=a94cfbfbbf0ad00334d4ff826fbeea&i=0
+#EXTINF:-1 tvg-name="CCTV9" group-title="📡神马頻道",CCTV9
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=a94cfbfbbf0ad00334d4ff826fbeea&i=2
 #EXTINF:-1 tvg-name="CCTV10" group-title="📡神马頻道",CCTV10
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=95aec3dffae03641a9858604e55010&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=95aec3dffae03641a9858604e55010&i=2
 #EXTINF:-1 tvg-name="CCTV10" group-title="📡神马頻道",CCTV10
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=95aec3dffae03641a9858604e55010&i=1
 #EXTINF:-1 tvg-name="CCTV10" group-title="📡神马頻道",CCTV10
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=95aec3dffae03641a9858604e55010&i=2
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=95aec3dffae03641a9858604e55010&i=0
+#EXTINF:-1 tvg-name="CCTV11" group-title="📡神马頻道",CCTV11
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=348ba949daa74ca682b419a8639638&i=2
 #EXTINF:-1 tvg-name="CCTV11" group-title="📡神马頻道",CCTV11
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=348ba949daa74ca682b419a8639638&i=0
 #EXTINF:-1 tvg-name="CCTV11" group-title="📡神马頻道",CCTV11
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=348ba949daa74ca682b419a8639638&i=1
-#EXTINF:-1 tvg-name="CCTV11" group-title="📡神马頻道",CCTV11
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=348ba949daa74ca682b419a8639638&i=2
-#EXTINF:-1 tvg-name="CCTV12" group-title="📡神马頻道",CCTV12
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=feadf66eed5b123cf5e902d3548714&i=0
 #EXTINF:-1 tvg-name="CCTV12" group-title="📡神马頻道",CCTV12
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=feadf66eed5b123cf5e902d3548714&i=1
 #EXTINF:-1 tvg-name="CCTV12" group-title="📡神马頻道",CCTV12
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=feadf66eed5b123cf5e902d3548714&i=2
+#EXTINF:-1 tvg-name="CCTV12" group-title="📡神马頻道",CCTV12
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=feadf66eed5b123cf5e902d3548714&i=0
 #EXTINF:-1 tvg-name="CCTV13" group-title="📡神马頻道",CCTV13
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2d95c4db26e76e6026ea420ecd6c2c&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2d95c4db26e76e6026ea420ecd6c2c&i=2
 #EXTINF:-1 tvg-name="CCTV13" group-title="📡神马頻道",CCTV13
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2d95c4db26e76e6026ea420ecd6c2c&i=1
 #EXTINF:-1 tvg-name="CCTV13" group-title="📡神马頻道",CCTV13
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2d95c4db26e76e6026ea420ecd6c2c&i=2
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2d95c4db26e76e6026ea420ecd6c2c&i=0
 #EXTINF:-1 tvg-name="CCTV14" group-title="📡神马頻道",CCTV14
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=46e3fbb6f2cd667e360e657ff1c899&i=0
 #EXTINF:-1 tvg-name="CCTV14" group-title="📡神马頻道",CCTV14
@@ -100,143 +100,97 @@ http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=46e3fbb6f2cd667e360e657f
 #EXTINF:-1 tvg-name="CCTV14" group-title="📡神马頻道",CCTV14
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=46e3fbb6f2cd667e360e657ff1c899&i=2
 #EXTINF:-1 tvg-name="CCTV15" group-title="📡神马頻道",CCTV15
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f46287709ccbb5274cfcd3b86bde1b&i=2
+#EXTINF:-1 tvg-name="CCTV15" group-title="📡神马頻道",CCTV15
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f46287709ccbb5274cfcd3b86bde1b&i=0
 #EXTINF:-1 tvg-name="CCTV15" group-title="📡神马頻道",CCTV15
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f46287709ccbb5274cfcd3b86bde1b&i=1
-#EXTINF:-1 tvg-name="CCTV15" group-title="📡神马頻道",CCTV15
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f46287709ccbb5274cfcd3b86bde1b&i=2
 #EXTINF:-1 tvg-name="CCTV16" group-title="📡神马頻道",CCTV16
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cae5a2a6fa9c89eca14a6bca601831&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cae5a2a6fa9c89eca14a6bca601831&i=2
 #EXTINF:-1 tvg-name="CCTV16" group-title="📡神马頻道",CCTV16
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cae5a2a6fa9c89eca14a6bca601831&i=1
 #EXTINF:-1 tvg-name="CCTV16" group-title="📡神马頻道",CCTV16
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cae5a2a6fa9c89eca14a6bca601831&i=2
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cae5a2a6fa9c89eca14a6bca601831&i=0
 #EXTINF:-1 tvg-name="CCTV17" group-title="📡神马頻道",CCTV17
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b21dd4bb556249b6d017c33f9e0fd0&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b21dd4bb556249b6d017c33f9e0fd0&i=2
 #EXTINF:-1 tvg-name="CCTV17" group-title="📡神马頻道",CCTV17
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b21dd4bb556249b6d017c33f9e0fd0&i=1
 #EXTINF:-1 tvg-name="CCTV17" group-title="📡神马頻道",CCTV17
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b21dd4bb556249b6d017c33f9e0fd0&i=2
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b21dd4bb556249b6d017c33f9e0fd0&i=0
 #EXTINF:-1 tvg-name="北京卫视" group-title="📡神马頻道",北京卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0f54fbcf2ac75970f5cf6d2619141f&i=0
 #EXTINF:-1 tvg-name="北京卫视" group-title="📡神马頻道",北京卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0f54fbcf2ac75970f5cf6d2619141f&i=1
-#EXTINF:-1 tvg-name="北京卫视" group-title="📡神马頻道",北京卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0f54fbcf2ac75970f5cf6d2619141f&i=2
-#EXTINF:-1 tvg-name="天津卫视" group-title="📡神马頻道",天津卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=39a14df0449e0999cdcf0c6d53ac13&i=0
 #EXTINF:-1 tvg-name="天津卫视" group-title="📡神马頻道",天津卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=39a14df0449e0999cdcf0c6d53ac13&i=1
 #EXTINF:-1 tvg-name="河北卫视" group-title="📡神马頻道",河北卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=649b195cb8b2cd0ea30a12c22201db&i=0
-#EXTINF:-1 tvg-name="河北卫视" group-title="📡神马頻道",河北卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=649b195cb8b2cd0ea30a12c22201db&i=1
-#EXTINF:-1 tvg-name="东方卫视" group-title="📡神马頻道",东方卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2c86feff1f1988ed68c16f77194376&i=0
 #EXTINF:-1 tvg-name="东方卫视" group-title="📡神马頻道",东方卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2c86feff1f1988ed68c16f77194376&i=1
 #EXTINF:-1 tvg-name="东方卫视" group-title="📡神马頻道",东方卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=2c86feff1f1988ed68c16f77194376&i=2
 #EXTINF:-1 tvg-name="江苏卫视" group-title="📡神马頻道",江苏卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f47d737276985b4fa6b90b1b84a140&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f47d737276985b4fa6b90b1b84a140&i=2
 #EXTINF:-1 tvg-name="江苏卫视" group-title="📡神马頻道",江苏卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f47d737276985b4fa6b90b1b84a140&i=1
-#EXTINF:-1 tvg-name="江苏卫视" group-title="📡神马頻道",江苏卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=f47d737276985b4fa6b90b1b84a140&i=2
-#EXTINF:-1 tvg-name="浙江卫视" group-title="📡神马頻道",浙江卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=68848f132c4ff7571ab7b160e6ad87&i=0
 #EXTINF:-1 tvg-name="浙江卫视" group-title="📡神马頻道",浙江卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=68848f132c4ff7571ab7b160e6ad87&i=1
 #EXTINF:-1 tvg-name="浙江卫视" group-title="📡神马頻道",浙江卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=68848f132c4ff7571ab7b160e6ad87&i=2
 #EXTINF:-1 tvg-name="安徽卫视" group-title="📡神马頻道",安徽卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=a597473256dfdd7b2242385a1be01e&i=0
-#EXTINF:-1 tvg-name="安徽卫视" group-title="📡神马頻道",安徽卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=a597473256dfdd7b2242385a1be01e&i=1
 #EXTINF:-1 tvg-name="东南卫视" group-title="📡神马頻道",东南卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=7001f7c78a92ddedbe9ccfec806459&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=7001f7c78a92ddedbe9ccfec806459&i=2
 #EXTINF:-1 tvg-name="东南卫视" group-title="📡神马頻道",东南卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=7001f7c78a92ddedbe9ccfec806459&i=1
-#EXTINF:-1 tvg-name="东南卫视" group-title="📡神马頻道",东南卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=7001f7c78a92ddedbe9ccfec806459&i=2
 #EXTINF:-1 tvg-name="山东卫视" group-title="📡神马頻道",山东卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=50e59b0ff6a982bd3a83c35d56f942&i=0
 #EXTINF:-1 tvg-name="山东卫视" group-title="📡神马頻道",山东卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=50e59b0ff6a982bd3a83c35d56f942&i=1
-#EXTINF:-1 tvg-name="山东卫视" group-title="📡神马頻道",山东卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=50e59b0ff6a982bd3a83c35d56f942&i=2
-#EXTINF:-1 tvg-name="河南卫视" group-title="📡神马頻道",河南卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=430dbcb71b6ee948b31240b6c3fdfe&i=0
-#EXTINF:-1 tvg-name="河南卫视" group-title="📡神马頻道",河南卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=430dbcb71b6ee948b31240b6c3fdfe&i=1
 #EXTINF:-1 tvg-name="河南卫视" group-title="📡神马頻道",河南卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=430dbcb71b6ee948b31240b6c3fdfe&i=2
+#EXTINF:-1 tvg-name="河南卫视" group-title="📡神马頻道",河南卫视
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=430dbcb71b6ee948b31240b6c3fdfe&i=1
 #EXTINF:-1 tvg-name="湖北卫视" group-title="📡神马頻道",湖北卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=257362a9b55133e2b81c40c003a68e&i=0
 #EXTINF:-1 tvg-name="湖北卫视" group-title="📡神马頻道",湖北卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=257362a9b55133e2b81c40c003a68e&i=1
-#EXTINF:-1 tvg-name="湖北卫视" group-title="📡神马頻道",湖北卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=257362a9b55133e2b81c40c003a68e&i=2
 #EXTINF:-1 tvg-name="湖南卫视" group-title="📡神马頻道",湖南卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3526065bf320b5ef3202a40a4911a4&i=0
 #EXTINF:-1 tvg-name="湖南卫视" group-title="📡神马頻道",湖南卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3526065bf320b5ef3202a40a4911a4&i=1
-#EXTINF:-1 tvg-name="湖南卫视" group-title="📡神马頻道",湖南卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3526065bf320b5ef3202a40a4911a4&i=2
 #EXTINF:-1 tvg-name="广东卫视" group-title="📡神马頻道",广东卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=c6a8afbd72ae3e969545f8112b3510&i=0
 #EXTINF:-1 tvg-name="广东卫视" group-title="📡神马頻道",广东卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=c6a8afbd72ae3e969545f8112b3510&i=1
-#EXTINF:-1 tvg-name="广东卫视" group-title="📡神马頻道",广东卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=c6a8afbd72ae3e969545f8112b3510&i=2
 #EXTINF:-1 tvg-name="广西卫视" group-title="📡神马頻道",广西卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=fde626134d547ca4c90ee4ce0d5195&i=0
 #EXTINF:-1 tvg-name="广西卫视" group-title="📡神马頻道",广西卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=fde626134d547ca4c90ee4ce0d5195&i=1
 #EXTINF:-1 tvg-name="海南卫视" group-title="📡神马頻道",海南卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9a0e082dab54846cd42cef8bc47fb0&i=0
-#EXTINF:-1 tvg-name="海南卫视" group-title="📡神马頻道",海南卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9a0e082dab54846cd42cef8bc47fb0&i=1
 #EXTINF:-1 tvg-name="海南卫视" group-title="📡神马頻道",海南卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9a0e082dab54846cd42cef8bc47fb0&i=2
 #EXTINF:-1 tvg-name="重庆卫视" group-title="📡神马頻道",重庆卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9f251bcdccd12b89a7300bff84869a&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9f251bcdccd12b89a7300bff84869a&i=2
 #EXTINF:-1 tvg-name="重庆卫视" group-title="📡神马頻道",重庆卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9f251bcdccd12b89a7300bff84869a&i=1
-#EXTINF:-1 tvg-name="重庆卫视" group-title="📡神马頻道",重庆卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9f251bcdccd12b89a7300bff84869a&i=2
-#EXTINF:-1 tvg-name="四川卫视" group-title="📡神马頻道",四川卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0bb80f840805658166e18c17e2763c&i=0
 #EXTINF:-1 tvg-name="四川卫视" group-title="📡神马頻道",四川卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0bb80f840805658166e18c17e2763c&i=1
 #EXTINF:-1 tvg-name="贵州卫视" group-title="📡神马頻道",贵州卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=48271fc053b22ad9468d4408257524&i=0
-#EXTINF:-1 tvg-name="贵州卫视" group-title="📡神马頻道",贵州卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=48271fc053b22ad9468d4408257524&i=1
-#EXTINF:-1 tvg-name="云南卫视" group-title="📡神马頻道",云南卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3e47049d226537128aaa36a75a81f5&i=0
 #EXTINF:-1 tvg-name="云南卫视" group-title="📡神马頻道",云南卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3e47049d226537128aaa36a75a81f5&i=1
 #EXTINF:-1 tvg-name="西藏卫视" group-title="📡神马頻道",西藏卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b86fe44c5da05ff77b6f6cf5785f6f&i=0
-#EXTINF:-1 tvg-name="西藏卫视" group-title="📡神马頻道",西藏卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b86fe44c5da05ff77b6f6cf5785f6f&i=1
-#EXTINF:-1 tvg-name="陕西卫视" group-title="📡神马頻道",陕西卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=dbac3d5646afe8a0bf6758c19aad9b&i=0
 #EXTINF:-1 tvg-name="陕西卫视" group-title="📡神马頻道",陕西卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=dbac3d5646afe8a0bf6758c19aad9b&i=1
 #EXTINF:-1 tvg-name="甘肃卫视" group-title="📡神马頻道",甘肃卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=d4b16c69c6c86f7b30dcc8ed6127c5&i=0
-#EXTINF:-1 tvg-name="甘肃卫视" group-title="📡神马頻道",甘肃卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=d4b16c69c6c86f7b30dcc8ed6127c5&i=1
-#EXTINF:-1 tvg-name="青海卫视" group-title="📡神马頻道",青海卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=bcfc5e35021437a36912fb762b5bea&i=0
 #EXTINF:-1 tvg-name="青海卫视" group-title="📡神马頻道",青海卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=bcfc5e35021437a36912fb762b5bea&i=1
 #EXTINF:-1 tvg-name="青海卫视" group-title="📡神马頻道",青海卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=bcfc5e35021437a36912fb762b5bea&i=2
-#EXTINF:-1 tvg-name="宁夏卫视" group-title="📡神马頻道",宁夏卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3e8f2bbd67beec16965f6e5bc45977&i=0
 #EXTINF:-1 tvg-name="宁夏卫视" group-title="📡神马頻道",宁夏卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3e8f2bbd67beec16965f6e5bc45977&i=1
 #EXTINF:-1 tvg-name="宁夏卫视" group-title="📡神马頻道",宁夏卫视
@@ -245,48 +199,28 @@ http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3e8f2bbd67beec16965f6e5b
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0bf253c1eae671e3f48df5336639bc&i=0
 #EXTINF:-1 tvg-name="新疆卫视" group-title="📡神马頻道",新疆卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0bf253c1eae671e3f48df5336639bc&i=1
-#EXTINF:-1 tvg-name="新疆卫视" group-title="📡神马頻道",新疆卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=0bf253c1eae671e3f48df5336639bc&i=2
-#EXTINF:-1 tvg-name="兵团卫视" group-title="📡神马頻道",兵团卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=eb47faf657a0604ef7eff42e9d6318&i=0
 #EXTINF:-1 tvg-name="兵团卫视" group-title="📡神马頻道",兵团卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=eb47faf657a0604ef7eff42e9d6318&i=1
 #EXTINF:-1 tvg-name="深圳卫视" group-title="📡神马頻道",深圳卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3878cba7d7a1b901097ec2ef4d796e&i=0
-#EXTINF:-1 tvg-name="深圳卫视" group-title="📡神马頻道",深圳卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=3878cba7d7a1b901097ec2ef4d796e&i=1
 #EXTINF:-1 tvg-name="厦门卫视" group-title="📡神马頻道",厦门卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=1bbcf4a18fc4ade967fbfce2ce7118&i=0
-#EXTINF:-1 tvg-name="厦门卫视" group-title="📡神马頻道",厦门卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=1bbcf4a18fc4ade967fbfce2ce7118&i=1
-#EXTINF:-1 tvg-name="山西卫视" group-title="📡神马頻道",山西卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=c58cc3fcb31a99e8a787af18520980&i=0
 #EXTINF:-1 tvg-name="山西卫视" group-title="📡神马頻道",山西卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=c58cc3fcb31a99e8a787af18520980&i=1
 #EXTINF:-1 tvg-name="江西卫视" group-title="📡神马頻道",江西卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9b3f5db4505903383a30e12453c167&i=0
 #EXTINF:-1 tvg-name="江西卫视" group-title="📡神马頻道",江西卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9b3f5db4505903383a30e12453c167&i=1
-#EXTINF:-1 tvg-name="江西卫视" group-title="📡神马頻道",江西卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9b3f5db4505903383a30e12453c167&i=2
-#EXTINF:-1 tvg-name="内蒙古卫视" group-title="📡神马頻道",内蒙古卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=184ed72cf0f66abeaeaaf91d3c3ca9&i=0
 #EXTINF:-1 tvg-name="内蒙古卫视" group-title="📡神马頻道",内蒙古卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=184ed72cf0f66abeaeaaf91d3c3ca9&i=1
 #EXTINF:-1 tvg-name="辽宁卫视" group-title="📡神马頻道",辽宁卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=e501491dd5dea2532071e005261089&i=0
+http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=e501491dd5dea2532071e005261089&i=2
 #EXTINF:-1 tvg-name="辽宁卫视" group-title="📡神马頻道",辽宁卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=e501491dd5dea2532071e005261089&i=1
-#EXTINF:-1 tvg-name="辽宁卫视" group-title="📡神马頻道",辽宁卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=e501491dd5dea2532071e005261089&i=2
-#EXTINF:-1 tvg-name="吉林卫视" group-title="📡神马頻道",吉林卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9facb6fc74457f8a72c8b5ff3387df&i=0
 #EXTINF:-1 tvg-name="吉林卫视" group-title="📡神马頻道",吉林卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9facb6fc74457f8a72c8b5ff3387df&i=1
 #EXTINF:-1 tvg-name="吉林卫视" group-title="📡神马頻道",吉林卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=9facb6fc74457f8a72c8b5ff3387df&i=2
-#EXTINF:-1 tvg-name="黑龙江卫视" group-title="📡神马頻道",黑龙江卫视
-http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=13f2f019d360704b58a38703d24312&i=0
 #EXTINF:-1 tvg-name="黑龙江卫视" group-title="📡神马頻道",黑龙江卫视
 http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=13f2f019d360704b58a38703d24312&i=1
 #EXTINF:-1 tvg-name="大湾区卫视" group-title="📡神马頻道",大湾区卫视
