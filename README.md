@@ -72,7 +72,7 @@ python scripts\fetch_epg.py
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
 | `📡IPV4频道` | `update-ipv4.yml` | 每天北京时间 06:10 | kakaxi 源 + 频道名规范化 + ts 片段测速 |
-| `📡咪咕頻道` | `update-migu.yml` | 每小时 :15 | 拉 TVBox_live 滚更源，直接替换该分类线路 |
+| `📡咪咕頻道` | `update-migu.yml` | 每 2 小时 :15 | 拉 TVBox_live 滚更源，直接替换该分类线路 |
 
 `📡IPV4频道` 不走本机任务，由 GitHub Actions 每天北京时间 06:10 自动更新（`.github/workflows/update-ipv4.yml`）：
 
@@ -87,7 +87,7 @@ kakaxi 源（央视频道/卫视频道/数字频道）
 手动触发：仓库 Actions 页面选 `update-ipv4` → Run workflow；本地跑 `python scripts\update_ipv4.py --push`。
 
 - 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token
-- miguvideo token 有效期约 11 小时（实测 07:06 的 token 到 17:40 开始陆续失效、18:10 全部过期），因此每小时抓取一次
+- miguvideo token 有效期约 11 小时（实测 07:06 的 token 到 17:40 开始陆续失效、18:10 全部过期），因此每 2 小时抓取一次
 - 海外 runner 探测国内源不可靠，工作流用 `--no-probe` 直接采用源里最新链接，不做探活
 - miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动探活时必须带上，否则全部返回 605 被误判失效
 
