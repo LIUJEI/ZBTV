@@ -176,7 +176,11 @@ def main():
         print("没有可用线路，放弃本次更新")
         return 1
 
-    alive.sort(key=lambda x: (-x[2], x[0]))
+    # 保持源文件里频道的先后顺序（央视 1→17、卫视按原序），同频道内速度快的在前
+    first_seen = {}
+    for i, (n, _) in enumerate(uniq):
+        first_seen.setdefault(n, i)
+    alive.sort(key=lambda x: (first_seen.get(x[0], 10 ** 9), -x[2]))
     idx = [i for i, x in enumerate(items) if x[0] == GROUP]
     head = items[:idx[0]] if idx else items
     tail = items[idx[-1] + 1:] if idx else []
