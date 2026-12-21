@@ -88,6 +88,8 @@ def main():
     ap.add_argument("--skip-if-recent", type=float, default=0, metavar="HOURS",
                     help="N 小时内跑过就跳过")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-probe", action="store_true",
+                    help="跳过探活直接采用参考源最新链接（海外 runner 上避免误杀）")
     args = ap.parse_args()
 
     stamp = ROOT / ".last_run_migulive"
@@ -120,11 +122,14 @@ def main():
         plan.append((name, cands))
 
     uniq = sorted({u for _, c in plan for u in c})
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        results = dict(zip(uniq, ex.map(lambda u: probe(u, args.timeout), uniq)))
-
-    alive = sum(1 for v in results.values() if v is not None)
-    print(f"探活 {len(uniq)} 条：可用 {alive}，失效 {len(uniq) - alive}")
+    if args.no_probe:
+        print(f"跳过探活，直接采用参考源最新链接（候选 {len(uniq)} 条）")
+        results = {u: 0.0 for u in uniq}
+    else:
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            results = dict(zip(uniq, ex.map(lambda u: probe(u, args.timeout), uniq)))
+        alive = sum(1 for v in results.values() if v is not None)
+        print(f"探活 {len(uniq)} 条：可用 {alive}，失效 {len(uniq) - alive}")
 
     chosen = {}
     replaced = kept = rescued = 0

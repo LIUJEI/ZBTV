@@ -1,0 +1,27 @@
+name: update-migu
+
+on:
+  schedule:
+    # 参考源每小时 :05 更新 token，这里 :15 抓取；token 有效期约 11 小时
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 刷新咪咕分类并推送
+        run: python scripts/update_migu_live.py --push --no-probe
