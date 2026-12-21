@@ -73,6 +73,18 @@ python scripts\fetch_epg.py
 |---|---|---|---|---|
 | `live/live.txt` 的 `📡咪咕頻道` | 每 2 小时 | 9 分钟 | 拉 TVBox_live 滚更源替换该分类线路，再重建 live.txt/live.m3u | `update_migulive.log` |
 
+`📡IPV4频道` 不走本机任务，由 GitHub Actions 每天北京时间 06:10 自动更新（`.github/workflows/update-ipv4.yml`）：
+
+```
+kakaxi 源（央视频道/卫视频道/数字频道）
+  → 频道名规范化（IPTVz 规则，CCTV1→CCTV-1）
+  → 下载 m3u8 首个 ts 片段实测速度（非 m3u8 退回首包探测）
+  → 三组合并去重，频道内按速度排序
+  → 替换 live.txt 的 📡IPV4频道，重建后自动推送
+```
+
+手动触发：仓库 Actions 页面选 `update-ipv4` → Run workflow；本地跑 `python scripts\update_ipv4.py --push`。
+
 - 任务名：`ZBTV_MiguLive_AutoUpdate`、`ZBTV_MiguLive_OnLogon`
 - 标记文件 `.last_run_migulive`，2 小时内跑过就跳过
 - 咪咕分类的线路来自 `https://github.com/Supprise0901/TVBox_live`（该仓库每小时滚更 miguvideo token），ZBTV 每 2 小时按频道名搬运最新链接；miguvideo 校验 Referer，探活必须带 `Referer: https://www.miguvideo.com/`，否则全部返回 605 被误判失效
