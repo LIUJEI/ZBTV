@@ -125,6 +125,7 @@ def main():
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--offline", action="store_true", help="不下载源站，直接用 live 源现有内容")
+    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最快线路")
     args = ap.parse_args()
 
     items = parse_txt(TXT_SRC.read_text(encoding="utf-8-sig"))
@@ -176,11 +177,22 @@ def main():
         print("没有可用线路，放弃本次更新")
         return 1
 
-    # 保持源文件里频道的先后顺序（央视 1→17、卫视按原序），同频道内速度快的在前
+    # 保持源文件里频道的先后顺序（央视 1→17、卫视按原序），同频道内速度快的在前，
+    # 每个频道最多保留 args.top 条，避免几百条线路把列表撑爆
     first_seen = {}
     for i, (n, _) in enumerate(uniq):
         first_seen.setdefault(n, i)
-    alive.sort(key=lambda x: (first_seen.get(x[0], 10 ** 9), -x[2]))
+    by_name = {}
+    for n, u, s in alive:
+        by_name.setdefault(n, []).append((s, u))
+    kept, cut = [], 0
+    for n in sorted(by_name, key=lambda x: first_seen.get(x, 10 ** 9)):
+        lst = sorted(by_name[n], key=lambda x: -x[0])
+        if len(lst) > args.top:
+            cut += len(lst) - args.top
+        kept.extend((n, u) for _, u in lst[:args.top])
+    print(f"频道 {len(by_name)} 个，每频道最多 {args.top} 条（截断 {cut} 条），最终保留 {len(kept)} 条")
+    alive = [(n, u, 0.0) for n, u in kept]
     idx = [i for i, x in enumerate(items) if x[0] == GROUP]
     head = items[:idx[0]] if idx else items
     tail = items[idx[-1] + 1:] if idx else []
