@@ -2,9 +2,11 @@ name: update-migu
 
 on:
   schedule:
-    # 每天 4 次（UTC 00/06/12/18 点的 :15，即北京时间 08:15/14:15/20:15/02:15）
-    # 参考源每小时 :05 更新 token，token 有效期约 11 小时，6 小时抓一次足够
-    - cron: '15 */6 * * *'
+    # 每天 4 次，时间固定（cron 用 UTC，注释为北京时间）
+    - cron: '15 0 * * *'    # 08:15
+    - cron: '15 6 * * *'    # 14:15
+    - cron: '15 12 * * *'   # 20:15
+    - cron: '15 18 * * *'   # 次日 02:15
   workflow_dispatch:
 
 permissions:
