@@ -32,6 +32,8 @@ REF_URLS = [
 ]
 TXT_SRC = ROOT / "sources" / "yyzb.txt"
 GROUP = "📡咪咕頻道"
+HOME = "🇨🇳魔盒首页🇨🇳"
+HOME_MIGU = "咪咕更新："
 HDRS = {"User-Agent": "okhttp/3.12.1", "Referer": "https://www.miguvideo.com/"}
 
 
@@ -150,7 +152,11 @@ def main():
         return 0
 
     lines, order, groups = [], [], {}
+    now = datetime.now().strftime("%Y/%m/%d %H:%M")
     for grp, name, url in items:
+        # 首页的「咪咕更新：时间」行每次刷新时改写成本次时间
+        if grp == HOME and name.startswith(HOME_MIGU):
+            name = f"{HOME_MIGU}{now}"
         if grp not in groups:
             order.append(grp)
             groups[grp] = []

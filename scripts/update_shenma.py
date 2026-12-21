@@ -17,6 +17,7 @@ import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -33,6 +34,8 @@ SRC_URLS = [
 ]
 TXT_SRC = ROOT / "sources" / "yyzb.txt"
 GROUP = "📡神马頻道"
+HOME = "🇨🇳魔盒首页🇨🇳"
+HOME_SHENMA = "神马时间："
 TAKE_GROUPS = {"央视频道", "卫视频道"}
 UA = {"User-Agent": "okhttp/3.12.1"}
 # 探活可用率低于该值时视为探测环境异常（如海外 runner 被墙），回退成直接采用源站链接
@@ -185,7 +188,11 @@ def main():
     print(f"频道 {len(order_names)} 个，每频道最多 {args.top} 条（速度慢被截断 {cut} 条），保底保留 {rescued} 条")
 
     lines, order, groups = [], [], {}
+    now = datetime.now().strftime("%Y/%m/%d %H:%M")
     for g, n, u in items:
+        # 首页的「神马时间：」行每次刷新时改写成本次时间
+        if g == HOME and n.startswith(HOME_SHENMA):
+            n = f"{HOME_SHENMA}{now}"
         if g not in groups:
             order.append(g)
             groups[g] = []
