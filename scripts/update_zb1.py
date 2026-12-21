@@ -5,9 +5,9 @@
 - 剔除播放不了的线路；某频道全部失效时保底保留原有 2 条
 - 自动识别 txt / m3u，按原格式写回
 - 带 --push 时自动提交推送；--skip-if-today 保证每个源每天最多跑一次
+- 推送若与远程改动冲突，会以远程为基线重写本次结果后重试
 
 ZB1：python scripts/update_zb1.py --push --skip-if-today
-ZB2：python scripts/update_zb1.py --out ZB2/migu.txt --offline --push --skip-if-today
 """
 
 import argparse
@@ -216,22 +216,35 @@ def main():
 
     if args.push:
         rel = out.relative_to(ROOT).as_posix()
-        cmds = [
-            ["git", "add", "-A"],
-            ["git", "-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com",
-             "commit", "-m", f"自动更新 {rel}：保留 {len(alive)} 条可用线路"],
-            ["git", "pull", "--rebase", "origin", "main"],
-            ["git", "push", "origin", "main"],
-        ]
-        for c in cmds:
-            r = subprocess.run(c, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="ignore")
-            print(f"$ {' '.join(c[:4])} -> {r.returncode}")
-            if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr):
-                if c[1] == "pull":
-                    subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
-                print((r.stdout + r.stderr)[-500:])
-                return 1
+        return push_with_retry(content, out, f"自动更新 {rel}：保留 {len(alive)} 条可用线路")
     return 0
+
+
+def git(*args, timeout=120):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8", errors="ignore", timeout=timeout)
+
+
+def push_with_retry(content, out, msg, attempts=3):
+    """提交推送；遇到远程同时改同一文件导致的变基冲突，就以远程为基线重写生成文件后重试。"""
+    for i in range(1, attempts + 1):
+        git("add", "-A")
+        git("-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com", "commit", "-m", msg)
+        pull = git("pull", "--rebase", "origin", "main")
+        if pull.returncode != 0:
+            git("rebase", "--abort")
+            print(f"第 {i} 次推送：与远程冲突，改以远程为基线重写 {out.name}")
+            git("fetch", "origin", "main")
+            git("reset", "--soft", "origin/main")
+            out.write_text(content, encoding="utf-8")
+            continue
+        push = git("push", "origin", "main")
+        print(f"$ git push -> {push.returncode}")
+        if push.returncode == 0:
+            return 0
+        print((push.stdout + push.stderr)[-300:])
+    print(f"重试 {attempts} 次仍未推送成功")
+    return 1
 
 
 if __name__ == "__main__":
