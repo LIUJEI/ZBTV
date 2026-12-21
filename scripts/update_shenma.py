@@ -93,6 +93,7 @@ def main():
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--no-probe", action="store_true", help="跳过探活，直接采用源站链接")
     ap.add_argument("--offline", action="store_true", help="不下载源站，用本地现有内容")
+    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最快线路")
     args = ap.parse_args()
 
     items = parse_txt(TXT_SRC.read_text(encoding="utf-8-sig"))
@@ -164,22 +165,24 @@ def main():
                   f"疑似探测环境异常，回退为直接采用源站全部链接")
             alive = [(n, u, 0.0) for n, u in uniq]
 
-    # 频道顺序按源站首次出现，同一频道内速度快的排前面；
+    # 频道顺序按源站首次出现，同一频道内速度快的排前面，最多留 TOP 条；
     # 整个频道一条都探不通时保底保留源码 2 条，避免卫视整台消失
     order_names = list(dict.fromkeys(n for n, _ in uniq))
     by_name = {}
     for n, u, s in alive:
         by_name.setdefault(n, []).append((s, u))
-    final, rescued = [], 0
+    final, rescued, cut = [], 0, 0
     for n in order_names:
         lst = sorted(by_name.get(n, []), key=lambda x: -x[0])
         if lst:
-            final.extend((n, u) for _, u in lst)
+            if len(lst) > args.top:
+                cut += len(lst) - args.top
+            final.extend((n, u) for _, u in lst[:args.top])
         else:
             for u in [u for nn, u in uniq if nn == n][:2]:
                 final.append((n, u))
                 rescued += 1
-    print(f"频道 {len(order_names)} 个，保底保留 {rescued} 条")
+    print(f"频道 {len(order_names)} 个，每频道最多 {args.top} 条（速度慢被截断 {cut} 条），保底保留 {rescued} 条")
 
     lines, order, groups = [], [], {}
     for g, n, u in items:
