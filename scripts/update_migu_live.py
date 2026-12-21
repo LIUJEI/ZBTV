@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -152,7 +152,7 @@ def main():
         return 0
 
     lines, order, groups = [], [], {}
-    now = datetime.now().strftime("%Y/%m/%d %H:%M")
+    now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")  # GitHub runner 是 UTC，固定用北京时间
     for grp, name, url in items:
         # 首页的「咪咕更新：时间」行每次刷新时改写成本次时间
         if grp == HOME and name.startswith(HOME_MIGU):

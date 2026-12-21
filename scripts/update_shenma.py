@@ -17,7 +17,7 @@ import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -188,7 +188,7 @@ def main():
     print(f"频道 {len(order_names)} 个，每频道最多 {args.top} 条（速度慢被截断 {cut} 条），保底保留 {rescued} 条")
 
     lines, order, groups = [], [], {}
-    now = datetime.now().strftime("%Y/%m/%d %H:%M")
+    now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")  # GitHub runner 是 UTC，固定用北京时间
     for g, n, u in items:
         # 首页的「神马时间：」行每次刷新时改写成本次时间
         if g == HOME and n.startswith(HOME_SHENMA):
