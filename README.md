@@ -67,34 +67,30 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-三个源各配了一对 Windows 计划任务，每天最多执行一次：
+只有一个源配了 Windows 计划任务：
 
-| 源文件 | 每天定时 | 登录后 | 更新方式 | 日志 |
+| 源文件 | 定时 | 登录后 | 更新方式 | 日志 |
 |---|---|---|---|---|
-| `ZB1/iptv.txt` | 06:00 | 5 分钟 | 拉取源站 + 探活过滤 | `update.log` |
 | `live/live.txt` 的 `📡咪咕頻道` | 每 2 小时 | 9 分钟 | 拉 TVBox_live 滚更源替换该分类线路，再重建 live.txt/live.m3u | `update_migulive.log` |
 
-- 任务名：`ZBTV_ZB1_*`、`ZBTV_MiguLive_*`（各有 AutoUpdate 和 OnLogon 两个）
-- 每个源独立标记文件 `.last_run_iptv`、`.last_run_migu`、`.last_run_migulive`，当天已跑过就跳过
-- ZB1 源站 `https://kakaxi.indevs.in/iptv.txt`，拉取失败时自动回退本地文件；某频道全部失效时保底保留 2 条
-- ZB1 推送带冲突重试：若远程同时改了 `ZB1/iptv.txt` 导致变基冲突，会以远程为基线重新写入本次探测结果后重试，最多 3 次
+- 任务名：`ZBTV_MiguLive_AutoUpdate`、`ZBTV_MiguLive_OnLogon`
+- 标记文件 `.last_run_migulive`，2 小时内跑过就跳过
 - 咪咕分类的线路来自 `https://github.com/Supprise0901/TVBox_live`（该仓库每小时滚更 miguvideo token），ZBTV 每 2 小时按频道名搬运最新链接；miguvideo 校验 Referer，探活必须带 `Referer: https://www.miguvideo.com/`，否则全部返回 605 被误判失效
 - 自动提交推送，推送前先 `pull --rebase`，避免远程有新提交导致失败
+
+`📡IPV6频道` 分类已把原 `ZB1/iptv.txt` 的频道合并进来（按 url 去重、只保留探活通过的线路），该文件与它的自动更新均已移除。
 
 手动执行：
 
 ```powershell
-# ZB1：拉源站 + 探活 + 推送
-python scripts\update_zb1.py --push
-
 # live.txt 的咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送
 python scripts\update_migu_live.py --push
 
-# 只想看结果不推送，去掉 --push 即可；只测本地文件加 --offline
+# 只想看结果不推送，去掉 --push 即可
 ```
 
-重新注册计划任务（需管理员，右键对应 ps1 用 PowerShell 运行）：
-`scripts\register_task.ps1`（ZB1）、`scripts\register_task_migulive.ps1`（咪咕分类）。
+重新注册计划任务（需管理员，右键 ps1 用 PowerShell 运行）：
+`scripts\register_task_migulive.ps1`。
 
 注意：live.txt 的咪咕播放链接带时效 token，依赖 TVBox_live 持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
 
