@@ -37,7 +37,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=str(DEFAULT_SRC))
     ap.add_argument("--out", default=None, help="输出文件，默认覆盖 --src")
-    ap.add_argument("--group", default="📡IPV6频道", help="要处理的分类名")
+    ap.add_argument("--group", default="📡IPV4频道", help="要处理的分类名")
     ap.add_argument("--top", type=int, default=3)
     ap.add_argument("--workers", type=int, default=64)
     ap.add_argument("--timeout", type=float, default=3.0)

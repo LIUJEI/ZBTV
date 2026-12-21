@@ -56,7 +56,7 @@ python scripts\check_live.py
 # 3. 检测并把失效频道剔除后写回 live.txt
 python scripts\check_live.py --write
 
-# 3.5 测速：每个频道只保留最快的 3 条线路（默认处理 📡IPV6频道 分类）
+# 3.5 测速：每个频道只保留最快的 3 条线路（默认处理 📡IPV4频道 分类）
 python scripts\sort_by_speed.py --top 3
 
 # 4. 更新 EPG 节目单
@@ -78,7 +78,7 @@ python scripts\fetch_epg.py
 - 咪咕分类的线路来自 `https://github.com/Supprise0901/TVBox_live`（该仓库每小时滚更 miguvideo token），ZBTV 每 2 小时按频道名搬运最新链接；miguvideo 校验 Referer，探活必须带 `Referer: https://www.miguvideo.com/`，否则全部返回 605 被误判失效
 - 自动提交推送，推送前先 `pull --rebase`，避免远程有新提交导致失败
 
-`📡IPV6频道` 分类已把原 `ZB1/iptv.txt` 的频道合并进来（按 url 去重、只保留探活通过的线路），该文件与它的自动更新均已移除。
+`📡IPV4频道` 分类已把原 `ZB1/iptv.txt` 的频道合并进来（按 url 去重、只保留探活通过的线路），该文件与它的自动更新均已移除。
 
 手动执行：
 
