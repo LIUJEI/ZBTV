@@ -134,7 +134,7 @@ def main():
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--offline", action="store_true", help="不下载源站，直接用 live 源现有内容")
-    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最快线路")
+    ap.add_argument("--top", type=int, default=4, help="每个频道最多保留几条最快线路")
     ap.add_argument("--min-speed", type=float, default=0.3, help="最低速率 MB/s，低于此值视为被限速")
     ap.add_argument("--isp-mix", action="store_true", help="每频道优先各运营商各留一条，保证换网可用")
     args = ap.parse_args()
