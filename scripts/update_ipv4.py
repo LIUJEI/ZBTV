@@ -87,9 +87,10 @@ def unify_name(name):
 
 
 def probe(item, timeout=6.0):
-    """返回 (name, url, speed)；不可用返回 None。"""
+    """返回 (name, url, speed)；不可用返回 None。speed 单位 MB/s。"""
     name, url = item
     try:
+        t0 = time.time()
         r = requests.get(url, headers=UA, timeout=timeout, stream=True)
         if r.status_code != 200:
             return None
@@ -101,22 +102,30 @@ def probe(item, timeout=6.0):
         r.close()
         if not head:
             return None
+        head_speed = len(head) / max(time.time() - t0, 0.001) / 1024 / 1024
         is_m3u8 = b"#EXTM3U" in head or ".m3u8" in url.lower()
         if not is_m3u8:
-            return name, url, 0.0
+            return name, url, head_speed
         text = head.decode("utf-8", "ignore")
         segs = [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("#")]
         if not segs:
             return None
         seg = urljoin(url, segs[0])
-        t0 = time.time()
+        t1 = time.time()
         sr = requests.get(seg, headers=UA, timeout=timeout)
-        dt = max(time.time() - t0, 0.001)
+        dt = max(time.time() - t1, 0.001)
         if sr.status_code != 200 or not sr.content:
             return None
         return name, url, len(sr.content) / dt / 1024 / 1024
     except Exception:
         return None
+
+
+def isp_of(name):
+    for k in ("联通", "电信", "移动", "广电"):
+        if k in name:
+            return k
+    return ""
 
 
 def main():
@@ -126,6 +135,8 @@ def main():
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--offline", action="store_true", help="不下载源站，直接用 live 源现有内容")
     ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最快线路")
+    ap.add_argument("--min-speed", type=float, default=0.3, help="最低速率 MB/s，低于此值视为被限速")
+    ap.add_argument("--isp-mix", action="store_true", help="每频道优先各运营商各留一条，保证换网可用")
     args = ap.parse_args()
 
     items = parse_txt(TXT_SRC.read_text(encoding="utf-8-sig"))
@@ -177,6 +188,14 @@ def main():
         print("没有可用线路，放弃本次更新")
         return 1
 
+    slow = [r for r in alive if r[2] < args.min_speed]
+    alive = [r for r in alive if r[2] >= args.min_speed]
+    if slow:
+        print(f"剔除限速线路 {len(slow)} 条（低于 {args.min_speed} MB/s）")
+    if not alive:
+        print("没有达到速率门槛的线路，放弃本次更新")
+        return 1
+
     # 保持源文件里频道的先后顺序（央视 1→17、卫视按原序），同频道内速度快的在前，
     # 每个频道最多保留 args.top 条，避免几百条线路把列表撑爆
     first_seen = {}
@@ -184,13 +203,28 @@ def main():
         first_seen.setdefault(n, i)
     by_name = {}
     for n, u, s in alive:
-        by_name.setdefault(n, []).append((s, u))
+        by_name.setdefault(n, []).append((s, u, isp_of(n)))
     kept, cut = [], 0
     for n in sorted(by_name, key=lambda x: first_seen.get(x, 10 ** 9)):
         lst = sorted(by_name[n], key=lambda x: -x[0])
-        if len(lst) > args.top:
-            cut += len(lst) - args.top
-        kept.extend((n, u) for _, u in lst[:args.top])
+        picked = []
+        if args.isp_mix:
+            used_isp = set()
+            for tag in ("联通", "电信", "移动", "广电"):
+                for s, u, isp in lst:
+                    if isp == tag and tag not in used_isp:
+                        picked.append((s, u))
+                        used_isp.add(tag)
+                        break
+                if len(picked) >= args.top:
+                    break
+        for s, u, _ in lst:
+            if len(picked) >= args.top:
+                break
+            if (s, u) not in picked:
+                picked.append((s, u))
+        cut += max(len(lst) - len(picked), 0)
+        kept.extend((n, u) for _, u in picked)
     print(f"频道 {len(by_name)} 个，每频道最多 {args.top} 条（截断 {cut} 条），最终保留 {len(kept)} 条")
     alive = [(n, u, 0.0) for n, u in kept]
     idx = [i for i, x in enumerate(items) if x[0] == GROUP]
