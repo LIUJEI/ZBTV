@@ -1,9 +1,9 @@
 name: update-ipv4
 
 on:
-  schedule:
-    # 每天北京时间 06:10（UTC 22:10），与神马任务错开
-    - cron: '10 22 * * *'
+  # 定时已停用（2026-12-24）：live.txt 改为手工维护的静态内容，需要时在 Actions 页面手动 Run workflow
+  # schedule:
+  #   - cron: '10 22 * * *'   # 每天北京时间 06:10
   workflow_dispatch:
 
 permissions:
