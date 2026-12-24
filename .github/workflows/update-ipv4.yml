@@ -6,6 +6,11 @@ on:
     - cron: '0 3 * * *'
   workflow_dispatch:
 
+# 与 update-shenma 共用同一个 group，保证两个任务排队执行，不同时 push
+concurrency:
+  group: live-update
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
