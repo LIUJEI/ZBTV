@@ -32,9 +32,9 @@ SRC_URLS = [
     "http://smzb.bypbwxx.top/zhibo/shengma/%E7%A5%9E%E9%A9%AC99%E7%9B%B4%E6%92%AD.txt",
     "http://smzb.bypbwxx.top/zhibo/shengma/神马99直播.txt",
 ]
-TXT_SRC = ROOT / "sources" / "yyzb.txt"
-GROUP = "📡神马頻道"
-HOME = "🇨🇳魔盒首页🇨🇳"
+TXT_SRC = ROOT / "live" / "live.txt"
+GROUP = "🇨🇳神马頻道"
+HOME = "🇨🇳魔盒直播"
 HOME_SHENMA = "神马时间："
 TAKE_GROUPS = {"央视频道", "卫视频道"}
 UA = {"User-Agent": "okhttp/3.12.1"}
@@ -89,6 +89,20 @@ def probe(item, timeout=8.0):
         return None
 
 
+def probe_stable(item, rounds=3, timeout=8.0):
+    """多轮探活：稳定优先，返回 (name, url, 通过轮数, 中位速率)；一轮都没过返回 None。"""
+    speeds = []
+    for _ in range(rounds):
+        r = probe(item, timeout)
+        if r:
+            speeds.append(r[2])
+        time.sleep(0.2)
+    if not speeds:
+        return None
+    speeds.sort()
+    return item[0], item[1], len(speeds), speeds[len(speeds) // 2]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
@@ -96,7 +110,8 @@ def main():
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--no-probe", action="store_true", help="跳过探活，直接采用源站链接")
     ap.add_argument("--offline", action="store_true", help="不下载源站，用本地现有内容")
-    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最快线路")
+    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最稳线路")
+    ap.add_argument("--rounds", type=int, default=3, help="每条线路探活轮数，全通过才算稳定")
     args = ap.parse_args()
 
     items = parse_txt(TXT_SRC.read_text(encoding="utf-8-sig"))
@@ -134,58 +149,44 @@ def main():
         uniq.append((n, u))
     print(f"按 url 去重后 {len(uniq)} 条")
 
-    alive = []
+    scored = []
     if args.no_probe:
         print("跳过探活，直接采用源站链接")
-        alive = [(n, u, 0.0) for n, u in uniq]
+        scored = [(n, u, args.rounds, 0.0) for n, u in uniq]
     else:
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
-            futs = [ex.submit(probe, it, args.timeout) for it in uniq]
+            futs = [ex.submit(probe_stable, it, args.rounds, args.timeout) for it in uniq]
             for i, f in enumerate(as_completed(futs), 1):
                 r = f.result()
                 if r:
-                    alive.append(r)
+                    scored.append(r)
                 if i % 50 == 0:
-                    print(f"  进度 {i}/{len(uniq)}，可用 {len(alive)}")
-        print(f"测速完成：可用 {len(alive)}，失效 {len(uniq) - len(alive)}")
-        if not alive:
-            print("全部线路都探测失败，疑似探测环境异常，放弃本次更新")
+                    print(f"  进度 {i}/{len(uniq)}，有响应 {len(scored)}")
+        full = [r for r in scored if r[2] >= args.rounds]
+        print(f"探活完成：{args.rounds} 轮全通过 {len(full)} 条，仅部分通过 {len(scored) - len(full)} 条")
+        if not full:
+            print("全部线路都不稳定，疑似探测环境异常，放弃本次更新")
             return 1
-        # 源站按 IP 限速，并发探测会误杀可用线路，失败的整体再串行复核一轮
-        got = {r[1] for r in alive}
-        retry = [it for it in uniq if it[1] not in got]
-        if retry:
-            print(f"复核 {len(retry)} 条首次失败的线路（低并发重试）")
-            recovered = 0
-            with ThreadPoolExecutor(max_workers=2) as ex:
-                for r in ex.map(lambda it: probe(it, args.timeout + 2), retry):
-                    if r:
-                        alive.append(r)
-                        recovered += 1
-            print(f"复核找回 {recovered} 条，最终可用 {len(alive)}")
-        if len(alive) / len(uniq) < MIN_ALIVE_RATE:
-            print(f"可用率 {len(alive) / len(uniq):.0%} 低于 {MIN_ALIVE_RATE:.0%}，"
+        if len(full) / len(uniq) < MIN_ALIVE_RATE:
+            print(f"稳定率 {len(full) / len(uniq):.0%} 低于 {MIN_ALIVE_RATE:.0%}，"
                   f"疑似探测环境异常，回退为直接采用源站全部链接")
-            alive = [(n, u, 0.0) for n, u in uniq]
+            scored = [(n, u, args.rounds, 0.0) for n, u in uniq]
+        else:
+            scored = full
 
-    # 频道顺序按源站首次出现，同一频道内速度快的排前面，最多留 TOP 条；
-    # 整个频道一条都探不通时保底保留源码 2 条，避免卫视整台消失
+    # 频道顺序按源站首次出现，同一频道内「稳定性 → 速率」排序，最多留 TOP 条；
+    # 不稳定的一律不写入，避免播放器乱跳
     order_names = list(dict.fromkeys(n for n, _ in uniq))
     by_name = {}
-    for n, u, s in alive:
-        by_name.setdefault(n, []).append((s, u))
-    final, rescued, cut = [], 0, 0
+    for n, u, p, s in scored:
+        by_name.setdefault(n, []).append((p, s, u))
+    final, cut = [], 0
     for n in order_names:
-        lst = sorted(by_name.get(n, []), key=lambda x: -x[0])
-        if lst:
-            if len(lst) > args.top:
-                cut += len(lst) - args.top
-            final.extend((n, u) for _, u in lst[:args.top])
-        else:
-            for u in [u for nn, u in uniq if nn == n][:2]:
-                final.append((n, u))
-                rescued += 1
-    print(f"频道 {len(order_names)} 个，每频道最多 {args.top} 条（速度慢被截断 {cut} 条），保底保留 {rescued} 条")
+        lst = sorted(by_name.get(n, []), key=lambda x: (-x[0], -x[1]))
+        if len(lst) > args.top:
+            cut += len(lst) - args.top
+        final.extend((n, u) for _, _, u in lst[:args.top])
+    print(f"频道 {len(order_names)} 个，覆盖 {len(by_name)} 个，每频道最多 {args.top} 条（截断 {cut} 条）")
 
     lines, order, groups = [], [], {}
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")  # GitHub runner 是 UTC，固定用北京时间
@@ -215,13 +216,13 @@ def main():
     print(f"已写入 {TXT_SRC.name}：{GROUP} {len(final)} 条")
 
     if args.push:
-        build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")],
+        build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py"), "--m3u-only"],
                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="ignore")
-        print(f"$ build.py -> {build.returncode}")
+        print(f"$ build.py --m3u-only -> {build.returncode}")
         if build.returncode != 0:
             print((build.stdout + build.stderr)[-500:])
             return 1
-        msg = f"自动更新 {GROUP}：{len(final)} 条（神马99直播源，token 轮换）"
+        msg = f"自动更新 {GROUP}：{len(final)} 条（神马99直播源，{args.rounds}轮稳定探活）"
         for c in (
             ["git", "add", "-A"],
             ["git", "-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com", "commit", "-m", msg],

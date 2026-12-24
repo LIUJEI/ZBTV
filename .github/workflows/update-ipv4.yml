@@ -1,9 +1,9 @@
 name: update-ipv4
 
 on:
-  # 定时已停用（2026-12-24）：live.txt 改为手工维护的静态内容，需要时在 Actions 页面手动 Run workflow
-  # schedule:
-  #   - cron: '10 22 * * *'   # 每天北京时间 06:10
+  schedule:
+    # 每天北京时间 11:00（UTC 03:00）
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,4 +27,4 @@ jobs:
         run: pip install requests
 
       - name: 整理 IPV4 频道并推送
-        run: python scripts/update_ipv4.py --push --isp 联通 --top 2
+        run: python scripts/update_ipv4.py --push --isp 联通 --top 4 --rounds 3

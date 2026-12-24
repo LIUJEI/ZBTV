@@ -74,34 +74,51 @@ def dedupe(items):
     return out
 
 
-def write_outputs(items):
+def group_items(items):
     order, by_grp = [], {}
     for grp, name, url in items:
         if grp not in by_grp:
             order.append(grp)
             by_grp[grp] = []
         by_grp[grp].append((name, url))
+    return order, by_grp
 
-    txt = ["# ZBTV 主直播源（由 scripts/build.py 自动生成，勿手改）", ""]
+
+def write_m3u(items):
+    order, by_grp = group_items(items)
     m3u = [f'#EXTM3U x-tvg-url="{M3U_EPG}"', ""]
     for grp in order:
-        txt.append(f"{grp},#genre#")
         m3u.append(f"# ===== {grp} =====")
         m3u.append("")
         for name, url in by_grp[grp]:
-            txt.append(f"{name},{url}")
             m3u.append(f'#EXTINF:-1 tvg-name="{name}" group-title="{grp}",{name}')
             m3u.append(url)
-        txt.append("")
         m3u.append("")
+    OUT_M3U.write_text("\n".join(m3u), encoding="utf-8")
+    print(f"输出 {OUT_M3U.relative_to(ROOT)}：{len(items)} 条，{len(order)} 个分类")
+
+
+def write_outputs(items):
+    order, by_grp = group_items(items)
+
+    txt = ["# ZBTV 主直播源（由 scripts/build.py 自动生成，勿手改）", ""]
+    for grp in order:
+        txt.append(f"{grp},#genre#")
+        for name, url in by_grp[grp]:
+            txt.append(f"{name},{url}")
+        txt.append("")
 
     OUT_TXT.write_text("\n".join(txt), encoding="utf-8")
-    OUT_M3U.write_text("\n".join(m3u), encoding="utf-8")
-    print(f"输出 {OUT_TXT.relative_to(ROOT)} / {OUT_M3U.relative_to(ROOT)}")
-    print(f"合计 {len(items)} 条，{len(order)} 个分类")
+    print(f"输出 {OUT_TXT.relative_to(ROOT)}：{len(items)} 条，{len(order)} 个分类")
+    write_m3u(items)
 
 
 def main():
+    # live.txt 已是手工维护的静态内容时，只按它重新生成 live.m3u
+    if "--m3u-only" in sys.argv:
+        items = dedupe(parse_txt(OUT_TXT.read_text(encoding="utf-8-sig")))
+        write_m3u(items)
+        return 0
     print(f"扫描 {SRC_DIR}")
     items = load_sources()
     if not items:

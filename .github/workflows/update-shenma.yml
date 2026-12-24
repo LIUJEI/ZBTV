@@ -1,12 +1,13 @@
 name: update-shenma
 
 on:
-  # 定时已停用（2026-12-24）：live.txt 改为手工维护的静态内容，需要时在 Actions 页面手动 Run workflow
-  # schedule:
-  #   - cron: '45 1 * * *'    # 09:45
-  #   - cron: '45 7 * * *'    # 15:45
-  #   - cron: '45 13 * * *'   # 21:45
-  #   - cron: '45 19 * * *'   # 次日 03:45
+  schedule:
+    # 每天 5 次，北京时间 06:00 / 10:00 / 14:00 / 18:00 / 22:00
+    - cron: '0 22 * * *'   # 06:00
+    - cron: '0 2 * * *'    # 10:00
+    - cron: '0 6 * * *'    # 14:00
+    - cron: '0 10 * * *'   # 18:00
+    - cron: '0 14 * * *'   # 22:00
   workflow_dispatch:
 
 permissions:
@@ -27,4 +28,4 @@ jobs:
           python-version: '3.12'
 
       - name: 刷新神马分类并推送
-        run: python scripts/update_shenma.py --push
+        run: python scripts/update_shenma.py --push --top 3 --rounds 3

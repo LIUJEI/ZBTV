@@ -32,8 +32,8 @@ SRC_URLS = [
     "https://kakaxi.indevs.in/iptv.txt",
     "https://gh-proxy.com/https://kakaxi.indevs.in/iptv.txt",
 ]
-TXT_SRC = ROOT / "sources" / "yyzb.txt"
-GROUP = "📡IPV4频道"
+TXT_SRC = ROOT / "live" / "live.txt"
+GROUP = "🇨🇳IPV4频道"
 SKIP_GROUPS = {"更新时间"}
 UA = {"User-Agent": "okhttp/3.12.1"}
 SAMPLE_BYTES = 256 * 1024
@@ -133,15 +133,33 @@ def isp_of(url):
     return ""
 
 
+def probe_stable(item, rounds=3, timeout=6.0):
+    """多轮探活：返回 (name, url, 通过轮数, 中位速率)；一轮都没过返回 None。
+
+    稳定优先，速度只作同稳定度下的次级排序。
+    """
+    speeds = []
+    for _ in range(rounds):
+        r = probe(item, timeout)
+        if r:
+            speeds.append(r[2])
+        time.sleep(0.2)
+    if not speeds:
+        return None
+    speeds.sort()
+    return item[0], item[1], len(speeds), speeds[len(speeds) // 2]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=24)
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--offline", action="store_true", help="不下载源站，直接用 live 源现有内容")
-    ap.add_argument("--top", type=int, default=2, help="每个频道最多保留几条最快线路")
+    ap.add_argument("--top", type=int, default=4, help="每个频道最多保留几条最稳线路")
     ap.add_argument("--isp", default="联通", help="只保留该运营商的线路（联通/电信/移动/广电），all 表示不限")
-    ap.add_argument("--min-speed", type=float, default=0.3, help="最低速率 MB/s，低于此值视为被限速")
+    ap.add_argument("--rounds", type=int, default=3, help="每条线路探活轮数，全通过才算稳定")
+    ap.add_argument("--min-speed", type=float, default=0.0, help="最低速率 MB/s，0 表示不限速（默认只要稳定就保留）")
     ap.add_argument("--isp-mix", action="store_true", help="每频道优先各运营商各留一条，保证换网可用")
     args = ap.parse_args()
 
@@ -185,60 +203,64 @@ def main():
             continue
         seen.add(u)
         uniq.append((unify_name(n), u))
-    print(f"名称规范化去重后 {len(uniq)} 条，开始测速")
+    print(f"名称规范化去重后 {len(uniq)} 条，开始 {args.rounds} 轮稳定探活")
 
-    alive = []
+    scored = []
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = [ex.submit(probe, it, args.timeout) for it in uniq]
+        futs = [ex.submit(probe_stable, it, args.rounds, args.timeout) for it in uniq]
         for i, f in enumerate(as_completed(futs), 1):
             r = f.result()
             if r:
-                alive.append(r)
+                scored.append(r)
             if i % 500 == 0:
-                print(f"  进度 {i}/{len(uniq)}，可用 {len(alive)}")
-    print(f"测速完成：可用 {len(alive)}，失效 {len(uniq) - len(alive)}")
+                print(f"  进度 {i}/{len(uniq)}，有响应 {len(scored)}")
 
+    full = [r for r in scored if r[2] >= args.rounds]
+    part = [r for r in scored if r[2] < args.rounds]
+    print(f"探活完成：{args.rounds} 轮全通过 {len(full)} 条，仅部分通过 {len(part)} 条，"
+          f"全程失败 {len(uniq) - len(scored)} 条")
+
+    alive = full
     if not alive:
-        print("没有可用线路，放弃本次更新")
+        print("没有稳定的线路，放弃本次更新")
         return 1
 
-    slow = [r for r in alive if r[2] < args.min_speed]
-    alive = [r for r in alive if r[2] >= args.min_speed]
-    if slow:
+    if args.min_speed > 0:
+        slow = [r for r in alive if r[3] < args.min_speed]
+        alive = [r for r in alive if r[3] >= args.min_speed]
         print(f"剔除限速线路 {len(slow)} 条（低于 {args.min_speed} MB/s）")
-    if not alive:
-        print("没有达到速率门槛的线路，放弃本次更新")
-        return 1
+        if not alive:
+            print("没有达到速率门槛的线路，放弃本次更新")
+            return 1
 
-    # 保持源文件里频道的先后顺序（央视 1→17、卫视按原序），同频道内速度快的在前，
-    # 每个频道最多保留 args.top 条，避免几百条线路把列表撑爆
+    # 频道顺序沿用源文件首次出现的顺序；同频道内按「稳定性 → 速率」排序，每频道最多 args.top 条
     first_seen = {}
     for i, (n, _) in enumerate(uniq):
         first_seen.setdefault(n, i)
     by_name = {}
-    for n, u, s in alive:
-        by_name.setdefault(n, []).append((s, u, isp_of(u)))
+    for n, u, p, s in alive:
+        by_name.setdefault(n, []).append((p, s, u, isp_of(u)))
     kept, cut = [], 0
     for n in sorted(by_name, key=lambda x: first_seen.get(x, 10 ** 9)):
-        lst = sorted(by_name[n], key=lambda x: -x[0])
+        lst = sorted(by_name[n], key=lambda x: (-x[0], -x[1]))
         picked = []
         if args.isp_mix:
             used_isp = set()
             for tag in ("联通", "电信", "移动", "广电"):
-                for s, u, isp in lst:
+                for p, s, u, isp in lst:
                     if isp == tag and tag not in used_isp:
-                        picked.append((s, u))
+                        picked.append((p, s, u))
                         used_isp.add(tag)
                         break
                 if len(picked) >= args.top:
                     break
-        for s, u, _ in lst:
+        for p, s, u, _isp in lst:
             if len(picked) >= args.top:
                 break
-            if (s, u) not in picked:
-                picked.append((s, u))
+            if all(u != pu for _, _, pu in picked):
+                picked.append((p, s, u))
         cut += max(len(lst) - len(picked), 0)
-        kept.extend((n, u) for _, u in picked)
+        kept.extend((n, u) for _, _, u in picked)
     print(f"频道 {len(by_name)} 个，每频道最多 {args.top} 条（截断 {cut} 条），最终保留 {len(kept)} 条")
     alive = [(n, u, 0.0) for n, u in kept]
     idx = [i for i, x in enumerate(items) if x[0] == GROUP]
@@ -269,13 +291,13 @@ def main():
     print(f"已写入 {TXT_SRC.name}：{GROUP} {len(alive)} 条")
 
     if args.push:
-        build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")],
+        build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py"), "--m3u-only"],
                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="ignore")
-        print(f"$ build.py -> {build.returncode}")
+        print(f"$ build.py --m3u-only -> {build.returncode}")
         if build.returncode != 0:
             print((build.stdout + build.stderr)[-500:])
             return 1
-        msg = f"自动更新 {GROUP}：{len(alive)} 条（kakaxi 源，iptvz 规范化+测速）"
+        msg = f"自动更新 {GROUP}：{len(alive)} 条（kakaxi 源，{args.isp}线路+{args.rounds}轮稳定探活）"
         for c in (
             ["git", "add", "-A"],
             ["git", "-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com", "commit", "-m", msg],
