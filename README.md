@@ -87,11 +87,6 @@ kakaxi 源（央视频道/卫视频道/数字频道）
 
 手动触发：仓库 Actions 页面选 `update-ipv4` → Run workflow；本地跑 `python scripts\update_ipv4.py --push --isp 联通 --top 2`。
 
-`📡咪咕頻道` 的自动更新已于 2026-12-24 移除（删除 `.github/workflows/update-migu.yml`），现有咪咕线路是最后一次滚更留下的 token，过期后不再补新。需要恢复时把 `python scripts\update_migu_live.py --push` 挂回本机计划任务即可。
-
-- miguvideo token 有效期约 11 小时，源站 `https://github.com/Supprise0901/TVBox_live` 每小时 :05 滚更
-- miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动探活时必须带上，否则全部返回 605 被误判失效
-
 `📡IPV4频道` 分类已把原 `ZB1/iptv.txt` 的频道合并进来（按 url 去重、只保留探活通过的线路），该文件与它的自动更新均已移除。
 
 `📡神马頻道` 由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
@@ -117,16 +112,13 @@ kakaxi 源（央视频道/卫视频道/数字频道）
 # 神马分类：拉最新 token + 测速 + 重建 + 推送
 python scripts\update_shenma.py --push
 
-# 咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送
-python scripts\update_migu_live.py --push
-
-# IPV4 分类：拉源 + 规范化 + 测速 + 重建 + 推送
-python scripts\update_ipv4.py --push
+# IPV4 分类：拉源 + 只留联通 + 规范化 + 测速 + 重建 + 推送
+python scripts\update_ipv4.py --push --isp 联通 --top 2
 
 # 只想看结果不推送，去掉 --push 即可
 ```
 
 手动触发云端更新：仓库 Actions 页面选对应工作流 → Run workflow。
 
-注意：live.txt 的咪咕、神马播放链接都带时效 token，依赖对方源站持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
+注意：live.txt 的神马播放链接带时效 token，依赖对方源站持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
 

@@ -2,7 +2,7 @@ name: update-shenma
 
 on:
   schedule:
-    # 每天 4 次，时间固定（cron 用 UTC，注释为北京时间），与咪咕/ipv4 任务错开
+    # 每天 4 次，时间固定（cron 用 UTC，注释为北京时间），与 ipv4 任务错开
     - cron: '45 1 * * *'    # 09:45
     - cron: '45 7 * * *'    # 15:45
     - cron: '45 13 * * *'   # 21:45

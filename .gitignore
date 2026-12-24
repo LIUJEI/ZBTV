@@ -6,6 +6,5 @@ __pycache__/
 Thumbs.db
 update.log
 update_zb2.log
-update_migulive.log
 .last_run_*
 scripts/register_task.log
