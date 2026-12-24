@@ -172,7 +172,8 @@ def main():
                   f"疑似探测环境异常，回退为直接采用源站全部链接")
             scored = [(n, u, args.rounds, 0.0) for n, u in uniq]
         else:
-            scored = full
+            # 稳定线路排前面；不足 TOP 条的频道用「部分通过」的线路补齐，保证每台都有 TOP 条
+            scored = full + [r for r in scored if r[2] < args.rounds]
 
     # 频道顺序按源站首次出现，同一频道内「稳定性 → 速率」排序，最多留 TOP 条；
     # 整台一条稳定线路都没有时保底保留源站前 2 条，避免整台消失
@@ -188,7 +189,7 @@ def main():
         if lst:
             final.extend((n, u) for _, _, u in lst[:args.top])
         else:
-            for u in [uu for nn, uu in uniq if nn == n][:2]:
+            for u in [uu for nn, uu in uniq if nn == n][:args.top]:
                 final.append((n, u))
                 rescued += 1
     print(f"频道 {len(order_names)} 个，有稳定线路 {len(by_name)} 个，"
