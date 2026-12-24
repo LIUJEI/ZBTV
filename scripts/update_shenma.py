@@ -175,18 +175,24 @@ def main():
             scored = full
 
     # 频道顺序按源站首次出现，同一频道内「稳定性 → 速率」排序，最多留 TOP 条；
-    # 不稳定的一律不写入，避免播放器乱跳
+    # 整台一条稳定线路都没有时保底保留源站前 2 条，避免整台消失
     order_names = list(dict.fromkeys(n for n, _ in uniq))
     by_name = {}
     for n, u, p, s in scored:
         by_name.setdefault(n, []).append((p, s, u))
-    final, cut = [], 0
+    final, cut, rescued = [], 0, 0
     for n in order_names:
         lst = sorted(by_name.get(n, []), key=lambda x: (-x[0], -x[1]))
         if len(lst) > args.top:
             cut += len(lst) - args.top
-        final.extend((n, u) for _, _, u in lst[:args.top])
-    print(f"频道 {len(order_names)} 个，覆盖 {len(by_name)} 个，每频道最多 {args.top} 条（截断 {cut} 条）")
+        if lst:
+            final.extend((n, u) for _, _, u in lst[:args.top])
+        else:
+            for u in [uu for nn, uu in uniq if nn == n][:2]:
+                final.append((n, u))
+                rescued += 1
+    print(f"频道 {len(order_names)} 个，有稳定线路 {len(by_name)} 个，"
+          f"每频道最多 {args.top} 条（截断 {cut} 条，兜底 {rescued} 条）")
 
     lines, order, groups = [], [], {}
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")  # GitHub runner 是 UTC，固定用北京时间
