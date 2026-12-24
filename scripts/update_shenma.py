@@ -35,6 +35,8 @@ SRC_URLS = [
 TXT_SRC = ROOT / "live" / "live.txt"
 GROUP = "🇨🇳神马頻道"
 HOME = "🇨🇳魔盒直播"
+# 「更新时间」行的占位地址，沿用原文件里的写法
+STAMP_URL = "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8"
 HOME_SHENMA = "神马时间："
 TAKE_GROUPS = {"央视频道", "卫视频道"}
 UA = {"User-Agent": "okhttp/3.12.1"}
@@ -206,10 +208,10 @@ def main():
             groups[g] = []
         groups[g].append((n, u))
     if GROUP in groups:
-        groups[GROUP] = final
+        groups[GROUP] = [(now, STAMP_URL)] + final
         print(f"原地替换 {GROUP}")
     else:
-        groups[GROUP] = final
+        groups[GROUP] = [(now, STAMP_URL)] + final
         order.insert(1 if order else 0, GROUP)
         print(f"新增 {GROUP}（排在首位之后）")
 

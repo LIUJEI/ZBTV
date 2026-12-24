@@ -15,6 +15,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -34,6 +35,8 @@ SRC_URLS = [
 ]
 TXT_SRC = ROOT / "live" / "live.txt"
 GROUP = "🇨🇳IPV4频道"
+# 「更新时间」行的占位地址，沿用原文件里的写法
+STAMP_URL = "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8"
 SKIP_GROUPS = {"更新时间"}
 UA = {"User-Agent": "okhttp/3.12.1"}
 SAMPLE_BYTES = 256 * 1024
@@ -273,7 +276,9 @@ def main():
             order.append(g)
             groups[g] = []
         groups[g].append((n, u))
-    groups[GROUP] = [(n, u) for n, u, _ in alive]
+    # 分类第一行保留「更新时间」行（名称就是时间，地址用占位直播流），与原文件格式一致
+    now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")
+    groups[GROUP] = [(now, STAMP_URL)] + [(n, u) for n, u, _ in alive]
     order.append(GROUP)
     for g, n, u in tail:
         if g not in groups:

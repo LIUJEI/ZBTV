@@ -96,6 +96,7 @@ CCTV17农业农村,http://45.192.97.170:8880/play/265882.m3u8
 深圳卫视,http://45.192.97.170:8880/play/265907.m3u8
 
 🇨🇳神马頻道,#genre#
+2026/12/24 20:55,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=15729e452294b85c3c3a6ed92d8798&i=0
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=15729e452294b85c3c3a6ed92d8798&i=1
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=15729e452294b85c3c3a6ed92d8798&i=2
@@ -254,6 +255,7 @@ CCTV17,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=b34c604346a1a1e95
 青海安多卫视,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=77554e390761c4505bae34e1ff701f
 
 🇨🇳IPV4频道,#genre#
+2026/12/24 20:55,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV-1,http://39.77.160.41:4002/rtp/239.253.254.77:8000$山东联通11
 CCTV-1,http://39.77.160.41:4002/rtp/239.253.254.89:8000$山东联通12
 CCTV-1,http://117.8.142.119:8834/rtp/225.1.1.120:5002$天津联通21
