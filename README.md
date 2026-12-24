@@ -67,31 +67,30 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-三个分类都由 GitHub Actions 自动更新，本机不再需要任何计划任务：
+两个分类由 GitHub Actions 自动更新，本机不再需要任何计划任务：
 
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
-| `📡IPV4频道` | `update-ipv4.yml` | 每天北京时间 06:10 | kakaxi 源 + 频道名规范化 + ts 片段测速 |
-| `📡咪咕頻道` | `update-migu.yml` | 每天 4 次（北京 08:15/14:15/20:15/02:15） | 拉 TVBox_live 滚更源，直接替换该分类线路 |
+| `📡IPV4频道` | `update-ipv4.yml` | 每天北京时间 06:10 | kakaxi 源 → 只留联通线路 → 频道名规范化 → ts 片段测速 → 每频道留最快 2 条 |
 | `📡神马頻道` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
 
 `📡IPV4频道` 不走本机任务，由 GitHub Actions 每天北京时间 06:10 自动更新（`.github/workflows/update-ipv4.yml`）：
 
 ```
 kakaxi 源（央视频道/卫视频道/数字频道）
+  → 只保留运营商为联通的线路（`--isp` 可改，all 为不限）
   → 频道名规范化（IPTVz 规则，CCTV1→CCTV-1）
   → 下载 m3u8 首个 ts 片段实测速度（非 m3u8 退回首包探测）
-  → 三组合并去重，频道内按速度排序，每频道只保留最快的 3 条（`--top` 可调）
+  → 三组合并去重，频道内按速度排序，每频道只保留最快的 2 条（`--top` 可调）
   → 替换 live.txt 的 📡IPV4频道，重建后自动推送
 ```
 
-手动触发：仓库 Actions 页面选 `update-ipv4` → Run workflow；本地跑 `python scripts\update_ipv4.py --push`。
+手动触发：仓库 Actions 页面选 `update-ipv4` → Run workflow；本地跑 `python scripts\update_ipv4.py --push --isp 联通 --top 2`。
 
-- 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token
-- miguvideo token 有效期约 11 小时（实测 07:06 的 token 到 17:40 开始陆续失效、18:10 全部过期），因此每天抓取 4 次、间隔 6 小时即可
-- 海外 runner 探测国内源不可靠，工作流用 `--no-probe` 直接采用源里最新链接，不做探活
+`📡咪咕頻道` 的自动更新已于 2026-12-24 移除（删除 `.github/workflows/update-migu.yml`），现有咪咕线路是最后一次滚更留下的 token，过期后不再补新。需要恢复时把 `python scripts\update_migu_live.py --push` 挂回本机计划任务即可。
+
+- miguvideo token 有效期约 11 小时，源站 `https://github.com/Supprise0901/TVBox_live` 每小时 :05 滚更
 - miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动探活时必须带上，否则全部返回 605 被误判失效
-- 每次刷新会把 `🇨🇳魔盒首页🇨🇳` 里 `咪咕更新：` 那一行的时间改成本次运行时间（北京时间）
 
 `📡IPV4频道` 分类已把原 `ZB1/iptv.txt` 的频道合并进来（按 url 去重、只保留探活通过的线路），该文件与它的自动更新均已移除。
 

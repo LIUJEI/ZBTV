@@ -2,9 +2,10 @@
 """用 iptvz 的方法整理 kakaxi 源，合并成单一 📡IPV4频道 分类。
 
 流程：下载 kakaxi 源（央视频道/卫视频道/数字频道）
+     → 只保留联通线路（--isp 可改，all 为不限运营商）
      → 频道名规范化（沿用 iptvz 的映射规则）
      → 下载 m3u8 首个 ts 片段实测速度（非 m3u8 链接退回首包探测）
-     → 三组合并去重，频道内按速度排序
+     → 三组合并去重，频道内按速度排序，每个频道只留最快的 2 条（--top 可改）
      → 替换 sources/yyzb.txt 的 📡IPV4频道，重建 live.txt/live.m3u 并推送
 """
 
@@ -35,6 +36,7 @@ TXT_SRC = ROOT / "sources" / "yyzb.txt"
 GROUP = "📡IPV4频道"
 SKIP_GROUPS = {"更新时间"}
 UA = {"User-Agent": "okhttp/3.12.1"}
+SAMPLE_BYTES = 256 * 1024
 
 
 def unify_name(name):
@@ -95,9 +97,10 @@ def probe(item, timeout=6.0):
         if r.status_code != 200:
             return None
         head = b""
-        for chunk in r.iter_content(2048):
+        # 至少采 256KB 再算速度：只读 2KB 时结果被握手/首包时间主导，会把 1MB/s 的线路误判成 0.04MB/s
+        for chunk in r.iter_content(32768):
             head += chunk
-            if len(head) >= 2048:
+            if len(head) >= SAMPLE_BYTES:
                 break
         r.close()
         if not head:
@@ -121,9 +124,11 @@ def probe(item, timeout=6.0):
         return None
 
 
-def isp_of(name):
+def isp_of(url):
+    """从线路地址的 $ 后缀识别运营商，如 $山东联通11 → 联通。"""
+    tag = url.rsplit("$", 1)[-1] if "$" in url else ""
     for k in ("联通", "电信", "移动", "广电"):
-        if k in name:
+        if k in tag:
             return k
     return ""
 
@@ -134,7 +139,8 @@ def main():
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--offline", action="store_true", help="不下载源站，直接用 live 源现有内容")
-    ap.add_argument("--top", type=int, default=4, help="每个频道最多保留几条最快线路")
+    ap.add_argument("--top", type=int, default=2, help="每个频道最多保留几条最快线路")
+    ap.add_argument("--isp", default="联通", help="只保留该运营商的线路（联通/电信/移动/广电），all 表示不限")
     ap.add_argument("--min-speed", type=float, default=0.3, help="最低速率 MB/s，低于此值视为被限速")
     ap.add_argument("--isp-mix", action="store_true", help="每频道优先各运营商各留一条，保证换网可用")
     args = ap.parse_args()
@@ -164,6 +170,14 @@ def main():
     if not rows:
         rows = [(n, x) for g, n, x in items if g == GROUP]
         print(f"使用本地现有内容：{len(rows)} 条")
+
+    if args.isp != "all":
+        before = len(rows)
+        rows = [(n, u) for n, u in rows if isp_of(u) == args.isp]
+        print(f"只保留{args.isp}线路：{before} → {len(rows)} 条")
+        if not rows:
+            print(f"源里没有{args.isp}线路，放弃本次更新")
+            return 1
 
     seen, uniq = set(), []
     for n, u in rows:
@@ -203,7 +217,7 @@ def main():
         first_seen.setdefault(n, i)
     by_name = {}
     for n, u, s in alive:
-        by_name.setdefault(n, []).append((s, u, isp_of(n)))
+        by_name.setdefault(n, []).append((s, u, isp_of(u)))
     kept, cut = [], 0
     for n in sorted(by_name, key=lambda x: first_seen.get(x, 10 ** 9)):
         lst = sorted(by_name[n], key=lambda x: -x[0])
