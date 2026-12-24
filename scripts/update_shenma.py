@@ -222,6 +222,9 @@ def main():
     print(f"已写入 {TXT_SRC.name}：{GROUP} {len(final)} 条")
 
     if args.push:
+        # rebase 同样需要 committer 身份，先在仓库内固定配置，避免 runner 报 "Please tell me who you are"
+        subprocess.run(["git", "config", "user.name", "LIUJEI"], cwd=ROOT, capture_output=True)
+        subprocess.run(["git", "config", "user.email", "1950641438@qq.com"], cwd=ROOT, capture_output=True)
         build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py"), "--m3u-only"],
                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="ignore")
         print(f"$ build.py --m3u-only -> {build.returncode}")
