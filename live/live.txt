@@ -96,7 +96,7 @@ CCTV17农业农村,http://45.192.97.170:8880/play/265882.m3u8
 深圳卫视,http://45.192.97.170:8880/play/265907.m3u8
 
 🇨🇳神马頻道,#genre#
-2026/12/26 03:41,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+2026/12/26 10:11,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cb91baaa3b8101acd71bf82ee2d933&i=0
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cb91baaa3b8101acd71bf82ee2d933&i=1
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=cb91baaa3b8101acd71bf82ee2d933&i=2
