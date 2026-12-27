@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--no-probe", action="store_true", help="跳过探活，直接采用源站链接")
     ap.add_argument("--offline", action="store_true", help="不下载源站，用本地现有内容")
-    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最稳线路")
+    ap.add_argument("--top", type=int, default=2, help="每个频道最多保留几条最稳线路")
     ap.add_argument("--rounds", type=int, default=3, help="每条线路探活轮数，全通过才算稳定")
     args = ap.parse_args()
     items = parse_txt(TXT_SRC.read_text(encoding="utf-8-sig"))
