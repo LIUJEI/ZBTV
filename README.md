@@ -8,7 +8,6 @@
 ZBTV/
 ├─ live/
 │  ├─ live.txt        主直播源（TVBox txt 格式，播放器订阅此文件）
-│  ├─ live.m3u        同一份频道的 m3u 版本（通用播放器用）
 │  └─ check_report.txt 源可用性检测报告（脚本生成）
 ├─ api/
 │  └─ live.json       TVBox 直播接口配置，可直接导入或作为接口地址
@@ -16,7 +15,7 @@ ZBTV/
 │  ├─ epg_sources.json EPG 地址配置
 │  └─ epg.xml          本地化节目单（脚本生成）
 ├─ scripts/
-│  ├─ build.py        合并 sources/ 下的源，去重后生成 live.txt 与 live.m3u
+│  ├─ build.py        合并 sources/ 下的源，去重后生成 live.txt
 │  ├─ check_live.py   并发检测频道可用性，可写回只保留可用频道
 │  ├─ sort_by_speed.py 测速排序，每个频道只留最快的 N 条线路
 │  └─ fetch_epg.py    抓取 EPG 节目单
@@ -26,7 +25,6 @@ ZBTV/
 ## 订阅地址
 
 - 直播源 txt：`https://raw.githubusercontent.com/LIUJEI/ZBTV/main/live/live.txt`
-- 直播源 m3u：`https://raw.githubusercontent.com/LIUJEI/ZBTV/main/live/live.m3u`
 - TVBox 直播接口：`https://raw.githubusercontent.com/LIUJEI/ZBTV/main/api/live.json`
 
 直连 GitHub 慢时把域名换成镜像：`https://gh-proxy.com/raw.githubusercontent.com/...`

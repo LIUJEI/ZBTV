@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""合并 sources/ 下的直播源，去重后生成 live/live.txt 与 live/live.m3u。"""
+"""合并 sources/ 下的直播源，去重后生成 live/live.txt。"""
 
 import re
 import sys
@@ -8,8 +8,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "sources"
 OUT_TXT = ROOT / "live" / "live.txt"
-OUT_M3U = ROOT / "live" / "live.m3u"
-M3U_EPG = "https://raw.githubusercontent.com/fanmingming/live/main/e.xml"
 
 
 def parse_txt(text):
@@ -83,21 +81,14 @@ def write_outputs(items):
         by_grp[grp].append((name, url))
 
     txt = ["# ZBTV 主直播源（由 scripts/build.py 自动生成，勿手改）", ""]
-    m3u = [f'#EXTM3U x-tvg-url="{M3U_EPG}"', ""]
     for grp in order:
         txt.append(f"{grp},#genre#")
-        m3u.append(f"# ===== {grp} =====")
-        m3u.append("")
         for name, url in by_grp[grp]:
             txt.append(f"{name},{url}")
-            m3u.append(f'#EXTINF:-1 tvg-name="{name}" group-title="{grp}",{name}')
-            m3u.append(url)
         txt.append("")
-        m3u.append("")
 
     OUT_TXT.write_text("\n".join(txt), encoding="utf-8")
-    OUT_M3U.write_text("\n".join(m3u), encoding="utf-8")
-    print(f"输出 {OUT_TXT.relative_to(ROOT)} / {OUT_M3U.relative_to(ROOT)}")
+    print(f"输出 {OUT_TXT.relative_to(ROOT)}")
     print(f"合计 {len(items)} 条，{len(order)} 个分类")
 
 
