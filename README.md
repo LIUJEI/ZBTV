@@ -19,7 +19,7 @@ ZBTV/
 │  ├─ check_live.py   并发检测频道可用性，可写回只保留可用频道
 │  ├─ sort_by_speed.py 测速排序，每个频道只留最快的 N 条线路
 │  └─ fetch_epg.py    抓取 EPG 节目单
-└─ sources/           原始源文件放这里（可多份 txt / m3u，build.py 自动合并）
+└─ sources/           原始源文件放这里（可多份 txt，build.py 自动合并）
 ```
 
 ## 订阅地址
@@ -69,7 +69,7 @@ python scripts\fetch_epg.py
 
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
-| `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
+| `🇨🇳魔盒频道` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
 | `🇨🇳咪咕頻道` | `update-migu.yml` | 每天 4 次（北京 08:15/14:15/20:15/02:15） | 拉 TVBox_live 滚更源，直接替换该分类线路 |
 
 - 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token
@@ -78,7 +78,7 @@ python scripts\fetch_epg.py
 - miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动探活时必须带上，否则全部返回 605 被误判失效
 - 每次刷新会把 `🇨🇳魔盒首页🇨🇳` 里 `咪咕更新：` 那一行的时间改成本次运行时间（北京时间）
 
-`🇨🇳魔盒直播`（原 📡神马頻道）由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
+`🇨🇳魔盒频道` 由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
 
 ```
 神马99直播源（央视频道 + 卫视频道，源站按 GBK/UTF-8 自动识别）
@@ -86,19 +86,19 @@ python scripts\fetch_epg.py
   → 跟随 302 到真实 CDN，取 m3u8 首个分片实测速度
   → 首次失败的线路低并发复核一轮，每频道只保留最快的 3 条（`--top` 可调）
   → 整频道全失效时保底保留源码 2 条
-  → 整组替换 🇨🇳魔盒直播，重建后自动推送
+  → 整组替换 🇨🇳魔盒频道，重建后自动推送
 ```
 
 - 源站：`http://smzb.bypbwxx.top/zhibo/shengma/神马99直播.txt`，该文件的 token 会轮换，旧 token 一律返回 403，所以必须定时重拉
 - 源站按 IP 限速，探活并发过高会误杀可用线路，脚本默认 8 并发、失败再复核；可用率低于 50% 时判定为探测环境异常，回退成直接采用源站全部链接
 - 源站实测约 6 成线路可用，失效线路不写入，避免播放器乱跳
 - 每个频道按实测速度排序，只保留最快的 3 条（`python scripts\update_shenma.py --top 5` 可改）
-- 每次刷新会把 `🇨🇳魔盒首页🇨🇳` 里 `神马时间：` 那一行的时间改成本次运行时间（北京时间）
+- 每次刷新会在 `🇨🇳魔盒频道` 首行写入本次运行时间（北京时间）
 
 手动执行（本机）：
 
 ```powershell
-# 魔盒直播（神马）：拉最新 token + 测速 + 重建 + 推送
+# 魔盒频道（神马）：拉最新 token + 测速 + 重建 + 推送
 python scripts\update_shenma.py --push
 
 # 咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送

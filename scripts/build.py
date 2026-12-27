@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """合并 sources/ 下的直播源，去重后生成 live/live.txt。"""
-
 import re
 import sys
 from pathlib import Path
-
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "sources"
 OUT_TXT = ROOT / "live" / "live.txt"
@@ -72,24 +70,26 @@ def dedupe(items):
     return out
 
 
-def write_outputs(items):
+def group_items(items):
     order, by_grp = [], {}
     for grp, name, url in items:
         if grp not in by_grp:
             order.append(grp)
             by_grp[grp] = []
         by_grp[grp].append((name, url))
+    return order, by_grp
 
+
+def write_outputs(items):
+    order, by_grp = group_items(items)
     txt = ["# ZBTV 主直播源（由 scripts/build.py 自动生成，勿手改）", ""]
     for grp in order:
         txt.append(f"{grp},#genre#")
         for name, url in by_grp[grp]:
             txt.append(f"{name},{url}")
         txt.append("")
-
     OUT_TXT.write_text("\n".join(txt), encoding="utf-8")
-    print(f"输出 {OUT_TXT.relative_to(ROOT)}")
-    print(f"合计 {len(items)} 条，{len(order)} 个分类")
+    print(f"输出 {OUT_TXT.relative_to(ROOT)}：{len(items)} 条，{len(order)} 个分类")
 
 
 def main():
