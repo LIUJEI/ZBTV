@@ -88,8 +88,9 @@ BRTV财经,http://43.132.81.161:80/brtv-play.v.btime.com/live/btv_sn_20170706_s5
 BRTV i生活,http://43.132.81.161:80/brtv-play.v.btime.com/live/btv_sn_20170706_s7.m3u8
 BRTV新闻,http://43.132.81.161:80/brtv-play.v.btime.com/live/btv_sn_20170706_s9.m3u8
 卡酷少儿,http://43.132.81.161:80/brtv-play.v.btime.com/live/btv_sn_20170706_s10.m3u8
+
 🇨🇳神马頻道,#genre#
-2026/12/28 00:59,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+2026/12/28 02:49,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=6671722418566d979fdc49ce56508c&i=0
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=6671722418566d979fdc49ce56508c&i=1
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=6671722418566d979fdc49ce56508c&i=2
