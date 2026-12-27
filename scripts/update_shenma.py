@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""用「神马99直播」源自带的 token 列表刷新 📡神马頻道 分类。
+"""用「神马99直播」源自带的 token 列表刷新 🇨🇳魔盒直播 分类。
 
 流程：下载源站 txt（GBK/UTF-8 自动识别，取 央视频道 + 卫视频道 两组）
      → 按 url 去重
      → 探活：跟随 302 到真实 CDN，取 m3u8 首个分片实测速度（非 m3u8 退回首包探测）
-     → 整组替换 sources/yyzb.txt 的 📡神马頻道，重建 live.txt/live.m3u 并推送
+     → 整组替换 sources/yyzb.txt 的 🇨🇳魔盒直播，重建 live.txt/live.m3u 并推送
 
 源站 token 会轮换（旧 token 返回 403），所以靠定时任务持续拉最新列表。
 海外 runner 探活可能大面积误判，可用 --no-probe 直接采用源站链接。
@@ -32,11 +32,9 @@ SRC_URLS = [
     "http://smzb.bypbwxx.top/zhibo/shengma/%E7%A5%9E%E9%A9%AC99%E7%9B%B4%E6%92%AD.txt",
     "http://smzb.bypbwxx.top/zhibo/shengma/神马99直播.txt",
 ]
-TXT_SRC = ROOT / "live" / "live.txt"
-GROUP = "🇨🇳神马頻道"
-HOME = "🇨🇳魔盒直播"
-# 「更新时间」行的占位地址，沿用原文件里的写法
-STAMP_URL = "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8"
+TXT_SRC = ROOT / "sources" / "yyzb.txt"
+GROUP = "🇨🇳魔盒直播"
+HOME = "🇨🇳魔盒首页🇨🇳"
 HOME_SHENMA = "神马时间："
 TAKE_GROUPS = {"央视频道", "卫视频道"}
 UA = {"User-Agent": "okhttp/3.12.1"}
@@ -91,20 +89,6 @@ def probe(item, timeout=8.0):
         return None
 
 
-def probe_stable(item, rounds=3, timeout=8.0):
-    """多轮探活：稳定优先，返回 (name, url, 通过轮数, 中位速率)；一轮都没过返回 None。"""
-    speeds = []
-    for _ in range(rounds):
-        r = probe(item, timeout)
-        if r:
-            speeds.append(r[2])
-        time.sleep(0.2)
-    if not speeds:
-        return None
-    speeds.sort()
-    return item[0], item[1], len(speeds), speeds[len(speeds) // 2]
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
@@ -112,8 +96,7 @@ def main():
     ap.add_argument("--push", action="store_true")
     ap.add_argument("--no-probe", action="store_true", help="跳过探活，直接采用源站链接")
     ap.add_argument("--offline", action="store_true", help="不下载源站，用本地现有内容")
-    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最稳线路")
-    ap.add_argument("--rounds", type=int, default=3, help="每条线路探活轮数，全通过才算稳定")
+    ap.add_argument("--top", type=int, default=3, help="每个频道最多保留几条最快线路")
     args = ap.parse_args()
 
     items = parse_txt(TXT_SRC.read_text(encoding="utf-8-sig"))
@@ -151,51 +134,58 @@ def main():
         uniq.append((n, u))
     print(f"按 url 去重后 {len(uniq)} 条")
 
-    scored = []
+    alive = []
     if args.no_probe:
         print("跳过探活，直接采用源站链接")
-        scored = [(n, u, args.rounds, 0.0) for n, u in uniq]
+        alive = [(n, u, 0.0) for n, u in uniq]
     else:
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
-            futs = [ex.submit(probe_stable, it, args.rounds, args.timeout) for it in uniq]
+            futs = [ex.submit(probe, it, args.timeout) for it in uniq]
             for i, f in enumerate(as_completed(futs), 1):
                 r = f.result()
                 if r:
-                    scored.append(r)
+                    alive.append(r)
                 if i % 50 == 0:
-                    print(f"  进度 {i}/{len(uniq)}，有响应 {len(scored)}")
-        full = [r for r in scored if r[2] >= args.rounds]
-        print(f"探活完成：{args.rounds} 轮全通过 {len(full)} 条，仅部分通过 {len(scored) - len(full)} 条")
-        if not full:
-            print("全部线路都不稳定，疑似探测环境异常，放弃本次更新")
+                    print(f"  进度 {i}/{len(uniq)}，可用 {len(alive)}")
+        print(f"测速完成：可用 {len(alive)}，失效 {len(uniq) - len(alive)}")
+        if not alive:
+            print("全部线路都探测失败，疑似探测环境异常，放弃本次更新")
             return 1
-        if len(full) / len(uniq) < MIN_ALIVE_RATE:
-            print(f"稳定率 {len(full) / len(uniq):.0%} 低于 {MIN_ALIVE_RATE:.0%}，"
+        # 源站按 IP 限速，并发探测会误杀可用线路，失败的整体再串行复核一轮
+        got = {r[1] for r in alive}
+        retry = [it for it in uniq if it[1] not in got]
+        if retry:
+            print(f"复核 {len(retry)} 条首次失败的线路（低并发重试）")
+            recovered = 0
+            with ThreadPoolExecutor(max_workers=2) as ex:
+                for r in ex.map(lambda it: probe(it, args.timeout + 2), retry):
+                    if r:
+                        alive.append(r)
+                        recovered += 1
+            print(f"复核找回 {recovered} 条，最终可用 {len(alive)}")
+        if len(alive) / len(uniq) < MIN_ALIVE_RATE:
+            print(f"可用率 {len(alive) / len(uniq):.0%} 低于 {MIN_ALIVE_RATE:.0%}，"
                   f"疑似探测环境异常，回退为直接采用源站全部链接")
-            scored = [(n, u, args.rounds, 0.0) for n, u in uniq]
-        else:
-            # 稳定线路排前面；不足 TOP 条的频道用「部分通过」的线路补齐，保证每台都有 TOP 条
-            scored = full + [r for r in scored if r[2] < args.rounds]
+            alive = [(n, u, 0.0) for n, u in uniq]
 
-    # 频道顺序按源站首次出现，同一频道内「稳定性 → 速率」排序，最多留 TOP 条；
-    # 整台一条稳定线路都没有时保底保留源站前 2 条，避免整台消失
+    # 频道顺序按源站首次出现，同一频道内速度快的排前面，最多留 TOP 条；
+    # 整个频道一条都探不通时保底保留源码 2 条，避免卫视整台消失
     order_names = list(dict.fromkeys(n for n, _ in uniq))
     by_name = {}
-    for n, u, p, s in scored:
-        by_name.setdefault(n, []).append((p, s, u))
-    final, cut, rescued = [], 0, 0
+    for n, u, s in alive:
+        by_name.setdefault(n, []).append((s, u))
+    final, rescued, cut = [], 0, 0
     for n in order_names:
-        lst = sorted(by_name.get(n, []), key=lambda x: (-x[0], -x[1]))
-        if len(lst) > args.top:
-            cut += len(lst) - args.top
+        lst = sorted(by_name.get(n, []), key=lambda x: -x[0])
         if lst:
-            final.extend((n, u) for _, _, u in lst[:args.top])
+            if len(lst) > args.top:
+                cut += len(lst) - args.top
+            final.extend((n, u) for _, u in lst[:args.top])
         else:
-            for u in [uu for nn, uu in uniq if nn == n][:args.top]:
+            for u in [u for nn, u in uniq if nn == n][:2]:
                 final.append((n, u))
                 rescued += 1
-    print(f"频道 {len(order_names)} 个，有稳定线路 {len(by_name)} 个，"
-          f"每频道最多 {args.top} 条（截断 {cut} 条，兜底 {rescued} 条）")
+    print(f"频道 {len(order_names)} 个，每频道最多 {args.top} 条（速度慢被截断 {cut} 条），保底保留 {rescued} 条")
 
     lines, order, groups = [], [], {}
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")  # GitHub runner 是 UTC，固定用北京时间
@@ -208,10 +198,10 @@ def main():
             groups[g] = []
         groups[g].append((n, u))
     if GROUP in groups:
-        groups[GROUP] = [(now, STAMP_URL)] + final
+        groups[GROUP] = final
         print(f"原地替换 {GROUP}")
     else:
-        groups[GROUP] = [(now, STAMP_URL)] + final
+        groups[GROUP] = final
         order.insert(1 if order else 0, GROUP)
         print(f"新增 {GROUP}（排在首位之后）")
 
@@ -225,48 +215,29 @@ def main():
     print(f"已写入 {TXT_SRC.name}：{GROUP} {len(final)} 条")
 
     if args.push:
-        # rebase 同样需要 committer 身份，先在仓库内固定配置，避免 runner 报 "Please tell me who you are"
-        subprocess.run(["git", "config", "user.name", "LIUJEI"], cwd=ROOT, capture_output=True)
-        subprocess.run(["git", "config", "user.email", "1950641438@qq.com"], cwd=ROOT, capture_output=True)
-        build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py"), "--m3u-only"],
+        build = subprocess.run([sys.executable, str(ROOT / "scripts" / "build.py")],
                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="ignore")
-        print(f"$ build.py --m3u-only -> {build.returncode}")
+        print(f"$ build.py -> {build.returncode}")
         if build.returncode != 0:
             print((build.stdout + build.stderr)[-500:])
             return 1
-        msg = f"自动更新 {GROUP}：{len(final)} 条（神马99直播源，{args.rounds}轮稳定探活）"
-        subprocess.run(["git", "add", "-A"], cwd=ROOT, capture_output=True)
-        cm = subprocess.run(["git", "commit", "-m", msg], cwd=ROOT,
-                            capture_output=True, text=True, encoding="utf-8", errors="ignore")
-        print(f"$ git commit -> {cm.returncode}")
-        if cm.returncode != 0:
-            out = cm.stdout + cm.stderr
-            if "nothing to commit" in out:
-                print("内容无变化，跳过推送")
-                return 0
-            print(out[-500:])
-            return 1
-
-        # 两个分类的定时任务可能重叠：先 rebase 再 push，失败重试
-        for attempt in range(1, 4):
-            pr = subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT,
-                                capture_output=True, text=True, encoding="utf-8", errors="ignore")
-            print(f"$ git pull --rebase（第 {attempt} 次）-> {pr.returncode}")
-            if pr.returncode != 0:
-                print((pr.stdout + pr.stderr)[-500:])
-                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
-                time.sleep(5 * attempt)
-                continue
-            r = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT,
-                               capture_output=True, text=True, encoding="utf-8", errors="ignore")
-            print(f"$ git push（第 {attempt} 次）-> {r.returncode}")
-            if r.returncode == 0:
-                break
-            print((r.stdout + r.stderr)[-500:])
-            time.sleep(5 * attempt)
-        else:
-            print("rebase/push 连续失败，放弃本次更新")
-            return 1
+        msg = f"自动更新 {GROUP}：{len(final)} 条（神马99直播源，token 轮换）"
+        for c in (
+            ["git", "add", "-A"],
+            ["git", "-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com", "commit", "-m", msg],
+            ["git", "pull", "--rebase", "origin", "main"],
+            ["git", "push", "origin", "main"],
+        ):
+            r = subprocess.run(c, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="ignore")
+            print(f"$ {' '.join(c[:4])} -> {r.returncode}")
+            if r.returncode != 0:
+                out = r.stdout + r.stderr
+                if "nothing to commit" in out:
+                    continue
+                if c[1] == "pull":
+                    subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
+                print(out[-500:])
+                return 1
     return 0
 
 

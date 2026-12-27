@@ -56,7 +56,7 @@ python scripts\check_live.py
 # 3. 检测并把失效频道剔除后写回 live.txt
 python scripts\check_live.py --write
 
-# 3.5 测速：每个频道只保留最快的 3 条线路（默认处理 📡IPV4频道 分类）
+# 3.5 测速：每个频道只保留最快的 3 条线路
 python scripts\sort_by_speed.py --top 3
 
 # 4. 更新 EPG 节目单
@@ -67,58 +67,49 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-两个分类由 GitHub Actions 自动更新，本机不再需要任何计划任务：
+两个分类都由 GitHub Actions 自动更新，本机不再需要任何计划任务：
 
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
-| `🇨🇳IPV4频道` | `update-ipv4.yml` | 每天北京时间 11:00 | kakaxi 源 → 只留联通线路 → 频道名规范化 → 3 轮稳定探活 → 每频道留最稳 4 条 |
-| `🇨🇳神马頻道` | `update-shenma.yml` | 每天 5 次（北京 06:00/10:00/14:00/18:00/22:00） | 拉神马99直播源（央视频道+卫视频道）→ 3 轮稳定探活，整组替换 |
+| `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
+| `🇨🇳咪咕頻道` | `update-migu.yml` | 每天 4 次（北京 08:15/14:15/20:15/02:15） | 拉 TVBox_live 滚更源，直接替换该分类线路 |
 
-`🇨🇳IPV4频道` 由 GitHub Actions 每天北京时间 11:00 自动更新（`.github/workflows/update-ipv4.yml`）：
+- 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token
+- miguvideo token 有效期约 11 小时（实测 07:06 的 token 到 17:40 开始陆续失效、18:10 全部过期），因此每天抓取 4 次、间隔 6 小时即可
+- 海外 runner 探测国内源不可靠，工作流用 `--no-probe` 直接采用源里最新链接，不做探活
+- miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动探活时必须带上，否则全部返回 605 被误判失效
+- 每次刷新会把 `🇨🇳魔盒首页🇨🇳` 里 `咪咕更新：` 那一行的时间改成本次运行时间（北京时间）
 
-```
-kakaxi 源（央视频道/卫视频道/数字频道）
-  → 只保留运营商为联通的线路（`--isp` 可改，all 为不限）
-  → 频道名规范化（IPTVz 规则，CCTV1→CCTV-1）
-  → 每条线路探活 3 轮（`--rounds` 可调），3 轮全通过才算稳定，只保留稳定的
-  → 同频道内按「稳定性 → 速率」排序，每频道最多 4 条（`--top` 可调），不设速率门槛
-  → 原地替换 live.txt 的 🇨🇳IPV4频道，重新生成 live.m3u 后自动推送
-```
-
-手动触发：仓库 Actions 页面选 `update-ipv4` → Run workflow；本地跑 `python scripts\update_ipv4.py --push --isp 联通 --top 4 --rounds 3`。
-
-`🇨🇳IPV4频道` 分类已把原 `ZB1/iptv.txt` 的频道合并进来（按 url 去重、只保留探活通过的线路），该文件与它的自动更新均已移除。
-
-`🇨🇳神马頻道` 由 `update-shenma.yml` 每天 5 次自动更新（`.github/workflows/update-shenma.yml`）：
+`🇨🇳魔盒直播`（原 📡神马頻道）由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
 
 ```
 神马99直播源（央视频道 + 卫视频道，源站按 GBK/UTF-8 自动识别）
   → 按 url 去重
-  → 跟随 302 到真实 CDN，每条线路探活 3 轮（`--rounds` 可调）
-  → 3 轮全通过才算稳定，只保留稳定的；同频道内按「稳定性 → 速率」排序
-  → 每频道最多 3 条（`--top` 可调）；整台一条稳定线路都没有时兜底保留源站前 2 条，保证频道不丢
-  → 整组替换 🇨🇳神马頻道，重新生成 live.m3u 后自动推送
+  → 跟随 302 到真实 CDN，取 m3u8 首个分片实测速度
+  → 首次失败的线路低并发复核一轮，每频道只保留最快的 3 条（`--top` 可调）
+  → 整频道全失效时保底保留源码 2 条
+  → 整组替换 🇨🇳魔盒直播，重建后自动推送
 ```
 
 - 源站：`http://smzb.bypbwxx.top/zhibo/shengma/神马99直播.txt`，该文件的 token 会轮换，旧 token 一律返回 403，所以必须定时重拉
-- 源站按 IP 限速，探活并发过高会误杀可用线路，脚本默认 8 并发；稳定率低于 50% 时判定为探测环境异常，回退成直接采用源站全部链接
-- 筛选只看稳定性、不设速率门槛，避免把稳定但码率低的线路误杀
-- 每次刷新会把 `🇨🇳魔盒直播` 里若存在的 `神马时间：` 行改成本次运行时间（北京时间）
+- 源站按 IP 限速，探活并发过高会误杀可用线路，脚本默认 8 并发、失败再复核；可用率低于 50% 时判定为探测环境异常，回退成直接采用源站全部链接
+- 源站实测约 6 成线路可用，失效线路不写入，避免播放器乱跳
+- 每个频道按实测速度排序，只保留最快的 3 条（`python scripts\update_shenma.py --top 5` 可改）
+- 每次刷新会把 `🇨🇳魔盒首页🇨🇳` 里 `神马时间：` 那一行的时间改成本次运行时间（北京时间）
 
 手动执行（本机）：
 
 ```powershell
-# 神马分类：拉最新 token + 3 轮稳定探活 + 重建 + 推送
-python scripts\update_shenma.py --push --top 3 --rounds 3
+# 魔盒直播（神马）：拉最新 token + 测速 + 重建 + 推送
+python scripts\update_shenma.py --push
 
-# IPV4 分类：拉源 + 只留联通 + 规范化 + 3 轮稳定探活 + 重建 + 推送
-python scripts\update_ipv4.py --push --isp 联通 --top 4 --rounds 3
+# 咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送
+python scripts\update_migu_live.py --push
 
 # 只想看结果不推送，去掉 --push 即可
-# 只按现有 live.txt 重新生成 live.m3u：python scripts\build.py --m3u-only
 ```
 
 手动触发云端更新：仓库 Actions 页面选对应工作流 → Run workflow。
 
-注意：live.txt 的神马播放链接带时效 token，依赖对方源站持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
+注意：live.txt 的咪咕、神马播放链接都带时效 token，依赖对方源站持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
 
