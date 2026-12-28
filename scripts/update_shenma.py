@@ -158,24 +158,22 @@ def main():
             # 稳定线路排前面；不足 TOP 条的频道用「部分通过」的线路补齐，保证每台都有 TOP 条
             scored = full + [r for r in scored if r[2] < args.rounds]
     # 频道顺序按源站首次出现，同一频道内「稳定性 → 速率」排序，最多留 TOP 条；
-    # 整台一条稳定线路都没有时保底保留源站前 2 条，避免整台消失
+    # 无稳定线路的频道直接丢弃，不保留无效站位；多余有效线路自然补位
     order_names = list(dict.fromkeys(n for n, _ in uniq))
     by_name = {}
     for n, u, p, s in scored:
         by_name.setdefault(n, []).append((p, s, u))
-    final, cut, rescued = [], 0, 0
+    final, cut, dropped = [], 0, 0
     for n in order_names:
         lst = sorted(by_name.get(n, []), key=lambda x: (-x[0], -x[1]))
+        if not lst:
+            dropped += 1
+            continue
         if len(lst) > args.top:
             cut += len(lst) - args.top
-        if lst:
-            final.extend((n, u) for _, _, u in lst[:args.top])
-        else:
-            for u in [uu for nn, uu in uniq if nn == n][:args.top]:
-                final.append((n, u))
-                rescued += 1
+        final.extend((n, u) for _, _, u in lst[:args.top])
     print(f"频道 {len(order_names)} 个，有稳定线路 {len(by_name)} 个，"
-          f"每频道最多 {args.top} 条（截断 {cut} 条，兜底 {rescued} 条）")
+          f"每频道最多 {args.top} 条（截断 {cut} 条，丢弃无站位频道 {dropped} 个）")
     lines, order, groups = [], [], {}
     now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y/%m/%d %H:%M")  # GitHub runner 是 UTC，固定用北京时间
     for g, n, u in items:
