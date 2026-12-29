@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""用「神马99直播」源自带的 token 列表刷新 🇨🇳魔盒频道 分类。
+"""用「神马99直播」源自带的 token 列表刷新 🇨🇳魔盒直播 分类。
 流程：下载源站 txt（GBK/UTF-8 自动识别，取 央视频道 + 卫视频道 两组）
      → 按 url 去重
      → 探活：跟随 302 到真实 CDN，取 m3u8 首个分片实测速度（非 m3u8 退回首包探测）
-     → 整组替换 live/live.txt 的 🇨🇳魔盒频道，重建后推送
+     → 整组替换 live/live.txt 的 🇨🇳魔盒直播，重建后推送
 源站 token 会轮换（旧 token 返回 403），所以靠定时任务持续拉最新列表。
 海外 runner 探活可能大面积误判，可用 --no-probe 直接采用源站链接。
 """
@@ -28,7 +28,7 @@ SRC_URLS = [
     "http://smzb.bypbwxx.top/zhibo/shengma/神马99直播.txt",
 ]
 TXT_SRC = ROOT / "live" / "live.txt"
-GROUP = "🇨🇳魔盒频道"
+GROUP = "🇨🇳魔盒直播"
 # 「更新时间」行的占位地址，沿用原文件里的写法
 STAMP_URL = "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8"
 TAKE_GROUPS = {"央视频道", "卫视频道"}
