@@ -65,19 +65,14 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-三个分类都由 GitHub Actions 自动更新，本机不再需要任何计划任务：
+两个分类由 GitHub Actions 自动更新，本机不再需要任何计划任务：
 
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
 | `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
-| `🇹🇼咪咕直播` | `update-migu.yml` | 每天 4 次（北京 08:15/14:15/20:15/02:15） | 拉 TVBox_live 滚更源，直接替换该分类线路 |
 | `🇹🇼魔盒IPTV4` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 TB 仓库 IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
 
-- 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token；脚本取其中的 `组播线路` 段（全是 miguvideo 线路），按 url 去重后整组替换 `🇹🇼咪咕直播`，其他分类原样保留
-- miguvideo token 有效期约 11 小时（实测 07:06 的 token 到 17:40 开始陆续失效、18:10 全部过期），因此每天抓取 4 次、间隔 6 小时即可
-- 咪咕更新不做探活，直接采用源里最新链接（runner 在海外，探测国内源不可靠）
-- miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动测试播放时才需要带上，否则全部返回 605
-- 每次刷新会在 `🇹🇼咪咕直播` 首行写入本次运行时间（北京时间）；源站直连失败时自动改走代理重试
+- `🇹🇼咪咕直播` 已取消自动更新（`update-migu.yml` / `update_migu.py` 已删除），分类内容保留但不再刷新；miguvideo token 有效期约 11 小时，不刷新会逐渐失效
 
 `🇨🇳魔盒直播` 由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
 
@@ -119,10 +114,7 @@ TB 仓库 live/IPTV.txt 的 🇹🇼魔盒IPTV4 段
 # 魔盒直播（神马）：拉最新 token + 测速 + 重建 + 推送
 python scripts\update_shenma.py --push
 
-# 咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送
-python scripts\update_migu.py --push
-
-# IPTV4 分类：拉 kakaxi 源 + 测速 + 重建 + 推送
+# IPTV4 分类：拉 TB 仓库 live/IPTV.txt + 测速 + 重建 + 推送
 python scripts\update_iptv4.py --push
 
 # 只想看结果不推送，去掉 --push 即可
@@ -130,5 +122,5 @@ python scripts\update_iptv4.py --push
 
 手动触发云端更新：仓库 Actions 页面选对应工作流 → Run workflow。
 
-注意：live.txt 的咪咕、神马播放链接都带时效 token，依赖对方源站持续滚更；对方若停更，链接过期后会被逐步剔除而无法补新。
+注意：live.txt 的魔盒直播、咪咕直播播放链接都带时效 token，依赖对方源站持续滚更；两者目前都不再自动刷新，链接过期后会失效。
 
