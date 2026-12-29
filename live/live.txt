@@ -1,5 +1,5 @@
 🇨🇳魔盒直播,#genre#
-2026/12/29 10:39,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+2026/12/29 16:55,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=34eda4dfb493edf24564c0cb8b934d&i=0
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=34eda4dfb493edf24564c0cb8b934d&i=1
 CCTV2,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=e49d4c430d4537c073c50c79f4f5bd&i=0
@@ -1510,6 +1510,7 @@ Play,https://vd2.bdstatic.com/mda-qatfbvhiyy0mrtu0/576p/h264/1706440165066935435
 I'll Do It,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0d00fg10000ch9m0jjc77u31dq1i4b0&ratio=720p&line=0
 touch,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000cmhn50rc77ucfc970np0&ratio=720p&line=0
 closer,https://www.iesdouyin.com/aweme/v1/playwm/?video_id=v0200fg10000c6c60frc77u7j9o2ecs0&ratio=720p&line=0
+
 🇭🇰传媒合集,#genre#
 🖥️传媒一区◀,https://e2fa6.cdnedge.live/file/avple-images/hls/62e281f103f56d1e4c96563b/playlist.m3u8
 🍬糖心传媒01,https://zo3921.cdnedge.live/file/avple-asserts/hls/634c1a7c5c062344b76024c0/playlist.m3u8
