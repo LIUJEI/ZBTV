@@ -125,8 +125,8 @@ def main():
                 return 0
             print(out[-500:])
             return 1
-        # 两个分类的定时任务可能重叠：先 rebase 再 push，只试一次，失败就放弃
-        for attempt in range(1, 2):
+        # 两个分类的定时任务可能重叠：先 rebase 再 push，失败重试
+        for attempt in range(1, 4):
             pr = subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT,
                                 capture_output=True, text=True, encoding="utf-8", errors="ignore")
             print(f"$ git pull --rebase（第 {attempt} 次）-> {pr.returncode}")
@@ -143,7 +143,7 @@ def main():
             print((r.stdout + r.stderr)[-500:])
             time.sleep(5 * attempt)
         else:
-            print("rebase/push 失败，放弃本次更新（下个周期再试）")
+            print("rebase/push 连续失败，放弃本次更新")
             return 1
     return 0
 
