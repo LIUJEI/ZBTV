@@ -3,10 +3,10 @@ name: update-shenma
 on:
   schedule:
     # 每天 4 次，时间固定（cron 用 UTC，注释为北京时间），与咪咕/ipv4 任务错开
-    - cron: '0 21 * * *'    # 05:00
-    - cron: '0 3 * * *'     # 11:00
-    - cron: '0 9 * * *'     # 17:00
-    - cron: '0 15 * * *'    # 23:00
+    - cron: '30 20 * * *'   # 04:30
+    - cron: '30 2 * * *'    # 10:30
+    - cron: '30 8 * * *'    # 16:30
+    - cron: '30 14 * * *'   # 22:30
   workflow_dispatch:
 
 permissions:
