@@ -70,7 +70,7 @@ python scripts\fetch_epg.py
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
 | `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
-| `🇹🇼魔盒IPTV4` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 kakaxi IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
+| `🇹🇼IPTV4直播` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 kakaxi IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
 
 - `🇹🇼咪咕直播` 已取消自动更新（`update-migu.yml` / `update_migu.py` 已删除），分类内容保留但不再刷新；miguvideo token 有效期约 11 小时，不刷新会逐渐失效
 
@@ -91,7 +91,7 @@ python scripts\fetch_epg.py
 - 每个频道按实测速度排序，只保留最快的 2 条（`python scripts\update_shenma.py --top 3` 可改）
 - 每次刷新会在 `🇨🇳魔盒直播` 首行写入本次运行时间（北京时间）
 
-`🇹🇼魔盒IPTV4` 由 `update-iptv4.yml` 每天 1 次自动更新（11:10）：
+`🇹🇼IPTV4直播` 由 `update-iptv4.yml` 每天 1 次自动更新（11:10）：
 
 ```
 kakaxi IPTV4 源（央视频道 + 卫视频道 + 数字频道）
@@ -99,7 +99,7 @@ kakaxi IPTV4 源（央视频道 + 卫视频道 + 数字频道）
   → 跟随 302 实测 m3u8 首个分片速度，2 轮探活
   → 每个频道只保留最快的 10 条（`--top` 可调）
   → 本轮一条都探不到的频道沿用上一轮线路，频道表不移位
-  → 整组替换 🇹🇼魔盒IPTV4，重建后自动推送
+  → 整组替换 🇹🇼IPTV4直播，重建后自动推送
 ```
 
 - 源站：`http://kakaxi.indevs.in/iptv.txt`（http 比 https 快得多），失败依次改走 https、`gh-proxy.com` 镜像

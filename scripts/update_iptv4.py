@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""用 kakaxi 上游 IPTV4 源刷新 🇹🇼魔盒IPTV4 分类（不依赖其他仓库）。
+"""用 kakaxi 上游 IPTV4 源刷新 🇹🇼IPTV4直播 分类（不依赖其他仓库）。
 流程：下载 kakaxi iptv.txt（央视频道 / 卫视频道 / 数字频道）
      → 频道名映射到 live.txt 里现有的固定频道表（不新增频道）
      → 跟随 302 实测 m3u8 首个分片速度，多轮探活
      → 每个频道保留最快的 10 条稳定线路（--top 可改）
-     → 整组替换 live/live.txt 的 🇹🇼魔盒IPTV4，重建后推送
+     → 整组替换 live/live.txt 的 🇹🇼IPTV4直播，重建后推送
 分组首行留作更新时间行（初始为空行，首次运行写入北京时间）。
 本轮探不到稳定线路的频道，保底沿用上一轮的线路，保证频道表不移位。
 """
@@ -32,7 +32,7 @@ SRC_URLS = [
     "https://gh-proxy.com/http://kakaxi.indevs.in/iptv.txt",
 ]
 TXT_SRC = ROOT / "live" / "live.txt"
-GROUP = "🇹🇼魔盒IPTV4"
+GROUP = "🇹🇼IPTV4直播"
 # 分组首行的占位地址，沿用其他分类的写法
 STAMP_URL = "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8"
 TAKE_GROUPS = {"央视频道", "卫视频道", "数字频道"}
