@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""用 TB 仓库 live/IPTV.txt 的 🇹🇼魔盒IPTV4 段刷新同名分类。
-流程：下载 https://github.com/LIUJEI/TB 的 live/IPTV.txt（直连失败走镜像）
-     → 取 🇹🇼魔盒IPTV4 段，频道名映射到 live.txt 里现有的固定频道表（不新增频道）
+"""用 kakaxi 上游 IPTV4 源刷新 🇹🇼魔盒IPTV4 分类（不依赖其他仓库）。
+流程：下载 kakaxi iptv.txt（央视频道 / 卫视频道 / 数字频道）
+     → 频道名映射到 live.txt 里现有的固定频道表（不新增频道）
      → 跟随 302 实测 m3u8 首个分片速度，多轮探活
      → 每个频道保留最快的 10 条稳定线路（--top 可改）
      → 整组替换 live/live.txt 的 🇹🇼魔盒IPTV4，重建后推送
@@ -27,17 +27,27 @@ except Exception:
 from build import parse_txt, ROOT  # noqa: E402
 from update_shenma import probe_stable  # noqa: E402  探活逻辑与神马分类共用
 SRC_URLS = [
-    "https://raw.githubusercontent.com/LIUJEI/TB/master/live/IPTV.txt",
-    "https://g.blfrp.cn/https://raw.githubusercontent.com/LIUJEI/TB/master/live/IPTV.txt",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/LIUJEI/TB/master/live/IPTV.txt",
+    "http://kakaxi.indevs.in/iptv.txt",
+    "https://kakaxi.indevs.in/iptv.txt",
+    "https://gh-proxy.com/http://kakaxi.indevs.in/iptv.txt",
 ]
 TXT_SRC = ROOT / "live" / "live.txt"
 GROUP = "🇹🇼魔盒IPTV4"
 # 分组首行的占位地址，沿用其他分类的写法
 STAMP_URL = "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8"
-TAKE_GROUPS = {GROUP}
+TAKE_GROUPS = {"央视频道", "卫视频道", "数字频道"}
 STAMP_RE = re.compile(r"^\d{4}/\d{2}/\d{2} \d{2}:\d{2}$")
-UA = {"User-Agent": "Mozilla/5.0"}
+# 源站频道名与本地固定频道名不一致的少数几个（其余靠去掉空格/横杠后比对）
+EXCEPT = {
+    "中国教育1台": "CETV1台",
+    "中国教育2台": "CETV2台",
+    "中国教育4台": "CETV4台",
+    "CHC动作电影": "动作电影",
+    "CHC家庭影院": "家庭影院",
+    "CHC影迷电影": "影迷电影",
+    "梨园频道": "河南戏曲",
+}
+UA = {"User-Agent": "okhttp/3.12.1"}
 
 
 def norm(name):
@@ -90,7 +100,7 @@ def main():
         for g, n, x in parse_txt(text):
             if g not in TAKE_GROUPS:
                 continue
-            tgt = by_norm.get(norm(n))
+            tgt = EXCEPT.get(n) or by_norm.get(norm(n))
             if tgt:
                 rows.append((tgt, x))
         break

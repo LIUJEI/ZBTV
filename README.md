@@ -70,7 +70,7 @@ python scripts\fetch_epg.py
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
 | `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
-| `🇹🇼魔盒IPTV4` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 TB 仓库 IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
+| `🇹🇼魔盒IPTV4` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 kakaxi IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
 
 - `🇹🇼咪咕直播` 已取消自动更新（`update-migu.yml` / `update_migu.py` 已删除），分类内容保留但不再刷新；miguvideo token 有效期约 11 小时，不刷新会逐渐失效
 
@@ -94,7 +94,7 @@ python scripts\fetch_epg.py
 `🇹🇼魔盒IPTV4` 由 `update-iptv4.yml` 每天 1 次自动更新（11:10）：
 
 ```
-TB 仓库 live/IPTV.txt 的 🇹🇼魔盒IPTV4 段
+kakaxi IPTV4 源（央视频道 + 卫视频道 + 数字频道）
   → 按 live.txt 里现有的固定频道表映射频道名，不新增频道
   → 跟随 302 实测 m3u8 首个分片速度，2 轮探活
   → 每个频道只保留最快的 10 条（`--top` 可调）
@@ -102,10 +102,11 @@ TB 仓库 live/IPTV.txt 的 🇹🇼魔盒IPTV4 段
   → 整组替换 🇹🇼魔盒IPTV4，重建后自动推送
 ```
 
-- 源站：`https://raw.githubusercontent.com/LIUJEI/TB/master/live/IPTV.txt`，直连失败依次改走 `g.blfrp.cn`、`gh-proxy.com` 镜像
-- 分类内容与 TB 仓库 `live/IPTV.txt` 的 `🇹🇼魔盒IPTV4` 段一致，另外两个合集（`🇭🇰传媒合集`、`🇭🇰珍藏合集`）不取
+- 源站：`http://kakaxi.indevs.in/iptv.txt`（http 比 https 快得多），失败依次改走 https、`gh-proxy.com` 镜像
+- 不再依赖 LIUJEI/TB 仓库：`live/live.txt` 里的 880 条就是 TB `live/IPTV.txt` 的原样内容，后续由本仓库自己维护
 - 频道表固定在 `live.txt` 里现有的 103 个频道（CCTV、卫视、数字频道等），源站新增频道不会自动加进来
-- 频道名按去掉空格/横杠后比对，`CCTV1` 与 `CCTV-1` 视为同一频道
+- 源站频道名与本地名字不一致的少数几个（如 `中国教育1台`→`CETV1台`、`CHC动作电影`→`动作电影`）在脚本的 `EXCEPT` 里维护，其余靠去掉空格/横杠后比对
+- 线路带 `$浙江电信11` 这类备注后缀，探活时先剥掉再测、写回文件时保留
 - 分组首行是更新时间行，初始留空，首次运行后写入北京时间
 
 手动执行（本机）：
@@ -114,7 +115,7 @@ TB 仓库 live/IPTV.txt 的 🇹🇼魔盒IPTV4 段
 # 魔盒直播（神马）：拉最新 token + 测速 + 重建 + 推送
 python scripts\update_shenma.py --push
 
-# IPTV4 分类：拉 TB 仓库 live/IPTV.txt + 测速 + 重建 + 推送
+# IPTV4 分类：拉 kakaxi 源 + 测速 + 重建 + 推送
 python scripts\update_iptv4.py --push
 
 # 只想看结果不推送，去掉 --push 即可
