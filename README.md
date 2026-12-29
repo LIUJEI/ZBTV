@@ -65,12 +65,13 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-两个分类都由 GitHub Actions 自动更新，本机不再需要任何计划任务：
+三个分类都由 GitHub Actions 自动更新，本机不再需要任何计划任务：
 
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
 | `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
 | `🇹🇼咪咕直播` | `update-migu.yml` | 每天 4 次（北京 08:15/14:15/20:15/02:15） | 拉 TVBox_live 滚更源，直接替换该分类线路 |
+| `🇹🇼魔盒IPTV4` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 kakaxi IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
 
 - 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token；脚本取其中的 `组播线路` 段（全是 miguvideo 线路），按 url 去重后整组替换 `🇹🇼咪咕直播`，其他分类原样保留
 - miguvideo token 有效期约 11 小时（实测 07:06 的 token 到 17:40 开始陆续失效、18:10 全部过期），因此每天抓取 4 次、间隔 6 小时即可
@@ -95,6 +96,22 @@ python scripts\fetch_epg.py
 - 每个频道按实测速度排序，只保留最快的 2 条（`python scripts\update_shenma.py --top 3` 可改）
 - 每次刷新会在 `🇨🇳魔盒直播` 首行写入本次运行时间（北京时间）
 
+`🇹🇼魔盒IPTV4` 由 `update-iptv4.yml` 每天 1 次自动更新（11:10）：
+
+```
+kakaxi IPTV4 源（央视频道 + 卫视频道 + 数字频道）
+  → 按 live.txt 里现有的固定频道表映射频道名，不新增频道
+  → 跟随 302 实测 m3u8 首个分片速度，2 轮探活
+  → 每个频道只保留最快的 10 条（`--top` 可调）
+  → 本轮一条都探不到的频道沿用上一轮线路，频道表不移位
+  → 整组替换 🇹🇼魔盒IPTV4，重建后自动推送
+```
+
+- 源站：`https://kakaxi.indevs.in/iptv.txt`，直连失败自动改走 `gh-proxy.com` 镜像
+- 频道表固定在 `live.txt` 里现有的 103 个频道（CCTV、卫视、数字频道等），源站新增频道不会自动加进来
+- 源站频道名与本地名字不一致的少数几个（如 `中国教育1台`→`CETV1台`、`CHC动作电影`→`动作电影`）在脚本的 `EXCEPT` 里维护，其余靠去掉空格/横杠后比对
+- 分组首行是更新时间行，初始留空，首次运行后写入北京时间
+
 手动执行（本机）：
 
 ```powershell
@@ -103,6 +120,9 @@ python scripts\update_shenma.py --push
 
 # 咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送
 python scripts\update_migu.py --push
+
+# IPTV4 分类：拉 kakaxi 源 + 测速 + 重建 + 推送
+python scripts\update_iptv4.py --push
 
 # 只想看结果不推送，去掉 --push 即可
 ```
