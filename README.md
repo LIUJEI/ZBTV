@@ -72,11 +72,11 @@ python scripts\fetch_epg.py
 | `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 09:45/15:45/21:45/03:45） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
 | `🇹🇼咪咕直播` | `update-migu.yml` | 每天 4 次（北京 08:15/14:15/20:15/02:15） | 拉 TVBox_live 滚更源，直接替换该分类线路 |
 
-- 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token
+- 咪咕线路来自 `https://github.com/Supprise0901/TVBox_live`，该仓库每小时 :05 滚更 miguvideo token；脚本取其中的 `组播线路` 段（全是 miguvideo 线路），按 url 去重后整组替换 `🇹🇼咪咕直播`，其他分类原样保留
 - miguvideo token 有效期约 11 小时（实测 07:06 的 token 到 17:40 开始陆续失效、18:10 全部过期），因此每天抓取 4 次、间隔 6 小时即可
-- 海外 runner 探测国内源不可靠，工作流用 `--no-probe` 直接采用源里最新链接，不做探活
-- miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动探活时必须带上，否则全部返回 605 被误判失效
-- 每次刷新会把 `🇨🇳魔盒首页🇨🇳` 里 `咪咕更新：` 那一行的时间改成本次运行时间（北京时间）
+- 咪咕更新不做探活，直接采用源里最新链接（runner 在海外，探测国内源不可靠）
+- miguvideo 校验 `Referer: https://www.miguvideo.com/`，本机手动测试播放时才需要带上，否则全部返回 605
+- 每次刷新会在 `🇹🇼咪咕直播` 首行写入本次运行时间（北京时间）；源站直连失败时自动改走代理重试
 
 `🇨🇳魔盒直播` 由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
 
@@ -102,7 +102,7 @@ python scripts\fetch_epg.py
 python scripts\update_shenma.py --push
 
 # 咪咕分类：从 TVBox_live 换最新 token + 重建 + 推送
-python scripts\update_migu_live.py --push
+python scripts\update_migu.py --push
 
 # 只想看结果不推送，去掉 --push 即可
 ```
