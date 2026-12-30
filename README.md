@@ -65,14 +65,15 @@ python scripts\fetch_epg.py
 
 ## 自动更新
 
-两个分类由 GitHub Actions 自动更新，本机不再需要任何计划任务：
+三个分类由 GitHub Actions 自动更新，本机不再需要任何计划任务：
 
 | 分类 | 工作流 | 频率 | 方式 |
 |---|---|---|---|
 | `🇨🇳魔盒直播` | `update-shenma.yml` | 每天 4 次（北京 04:30/10:30/16:30/22:30） | 拉神马99直播源（央视频道+卫视频道）+ 测速，整组替换 |
+| `🇹🇼咪咕直播` | `update-migu.yml` | 每天 4 次（北京 02:15/08:15/14:15/20:15） | 拉 TVBox_live 的「组播线路」段（miguvideo token）+ 按 url 去重，整组替换 |
 | `🇹🇼IPTV4直播` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 kakaxi IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
 
-- `🇹🇼咪咕直播` 已取消自动更新（`update-migu.yml` / `update_migu.py` 已删除），分类内容保留但不再刷新；miguvideo token 有效期约 11 小时，不刷新会逐渐失效
+注：以上为 cron 计划时间（UTC 换算成北京时间），GitHub Actions 的 schedule 实际触发可能延迟数十分钟到数小时。
 
 `🇨🇳魔盒直播` 由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
 
@@ -90,6 +91,19 @@ python scripts\fetch_epg.py
 - 源站实测约 6 成线路可用，失效线路不写入，避免播放器乱跳
 - 每个频道按实测速度排序，只保留最快的 2 条（`python scripts\update_shenma.py --top 3` 可改）
 - 每次刷新会在 `🇨🇳魔盒直播` 首行写入本次运行时间（北京时间）
+
+`🇹🇼咪咕直播` 由 `update-migu.yml` 每天 4 次自动更新（北京时间 02:15、08:15、14:15、20:15，对应 UTC `15 18/0/6/12 * * *`）：
+
+```
+上游 TVBox_live 的 live.txt（每小时 :05 滚更，直连失败走代理）
+  → 取「组播线路」段（miguvideo token，有效期约 11 小时）
+  → 按 url 去重
+  → 整组替换 🇹🇼咪咕直播，重建后自动推送
+```
+
+- 源站：`https://raw.githubusercontent.com/Supprise0901/TVBox_live/refs/heads/main/live.txt`，备用镜像 `https://g.blfrp.cn/...`
+- 源站下载失败或取不到内容时沿用本地旧线路，但仍会写入当前时间戳，所以更新时间行不能单独作为刷新成功的依据
+- 每次刷新会在 `🇹🇼咪咕直播` 首行写入本次运行时间（北京时间）
 
 `🇹🇼IPTV4直播` 由 `update-iptv4.yml` 每天 1 次自动更新（11:10）：
 
@@ -115,6 +129,9 @@ kakaxi IPTV4 源（央视频道 + 卫视频道 + 数字频道）
 # 魔盒直播（神马）：拉最新 token + 测速 + 重建 + 推送
 python scripts\update_shenma.py --push
 
+# 咪咕直播：拉 TVBox_live 组播线路 + 去重 + 重建 + 推送
+python scripts\update_migu.py --push
+
 # IPTV4 分类：拉 kakaxi 源 + 测速 + 重建 + 推送
 python scripts\update_iptv4.py --push
 
@@ -123,5 +140,5 @@ python scripts\update_iptv4.py --push
 
 手动触发云端更新：仓库 Actions 页面选对应工作流 → Run workflow。
 
-注意：live.txt 的魔盒直播、咪咕直播播放链接都带时效 token，依赖对方源站持续滚更；两者目前都不再自动刷新，链接过期后会失效。
+注意：live.txt 的魔盒直播、咪咕直播播放链接都带时效 token，依赖对方源站持续滚更与定时任务正常执行，若源站停更或任务长时间未跑，链接过期后会失效。
 
