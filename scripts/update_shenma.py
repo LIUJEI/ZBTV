@@ -212,25 +212,21 @@ def main():
                 return 0
             print(out[-500:])
             return 1
-        # 两个分类的定时任务可能重叠：先 rebase 再 push，失败重试
-        for attempt in range(1, 4):
-            pr = subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT,
-                                capture_output=True, text=True, encoding="utf-8", errors="ignore")
-            print(f"$ git pull --rebase（第 {attempt} 次）-> {pr.returncode}")
-            if pr.returncode != 0:
-                print((pr.stdout + pr.stderr)[-500:])
-                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
-                time.sleep(5 * attempt)
-                continue
-            r = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT,
-                               capture_output=True, text=True, encoding="utf-8", errors="ignore")
-            print(f"$ git push（第 {attempt} 次）-> {r.returncode}")
-            if r.returncode == 0:
-                break
+        # 先 rebase 再 push；失败直接退出，不重试
+        pr = subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=ROOT,
+                            capture_output=True, text=True, encoding="utf-8", errors="ignore")
+        print(f"$ git pull --rebase -> {pr.returncode}")
+        if pr.returncode != 0:
+            print((pr.stdout + pr.stderr)[-500:])
+            subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, capture_output=True)
+            print("rebase 失败，放弃本次更新")
+            return 1
+        r = subprocess.run(["git", "push", "origin", "main"], cwd=ROOT,
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore")
+        print(f"$ git push -> {r.returncode}")
+        if r.returncode != 0:
             print((r.stdout + r.stderr)[-500:])
-            time.sleep(5 * attempt)
-        else:
-            print("rebase/push 连续失败，放弃本次更新")
+            print("push 失败，放弃本次更新")
             return 1
     return 0
 if __name__ == "__main__":

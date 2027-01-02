@@ -5,7 +5,7 @@
 - 剔除播放不了的线路；某频道全部失效时保底保留原有 2 条
 - 自动识别 txt / m3u，按原格式写回
 - 带 --push 时自动提交推送；--skip-if-today 保证每个源每天最多跑一次
-- 推送若与远程改动冲突，会以远程为基线重写本次结果后重试
+- 推送失败（含与远程冲突）直接报错退出，不重试
 
 ZB1：python scripts/update_zb1.py --push --skip-if-today
 """
@@ -216,7 +216,7 @@ def main():
 
     if args.push:
         rel = out.relative_to(ROOT).as_posix()
-        return push_with_retry(content, out, f"自动更新 {rel}：保留 {len(alive)} 条可用线路")
+        return push_once(out, f"自动更新 {rel}：保留 {len(alive)} 条可用线路")
     return 0
 
 
@@ -225,26 +225,24 @@ def git(*args, timeout=120):
                           encoding="utf-8", errors="ignore", timeout=timeout)
 
 
-def push_with_retry(content, out, msg, attempts=3):
-    """提交推送；遇到远程同时改同一文件导致的变基冲突，就以远程为基线重写生成文件后重试。"""
-    for i in range(1, attempts + 1):
-        git("add", "-A")
-        git("-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com", "commit", "-m", msg)
-        pull = git("pull", "--rebase", "origin", "main")
-        if pull.returncode != 0:
-            git("rebase", "--abort")
-            print(f"第 {i} 次推送：与远程冲突，改以远程为基线重写 {out.name}")
-            git("fetch", "origin", "main")
-            git("reset", "--soft", "origin/main")
-            out.write_text(content, encoding="utf-8")
-            continue
-        push = git("push", "origin", "main")
-        print(f"$ git push -> {push.returncode}")
-        if push.returncode == 0:
-            return 0
+def push_once(out, msg):
+    """提交推送；冲突或推送失败直接报错退出，不做重试。"""
+    git("add", "-A")
+    git("-c", "user.name=LIUJEI", "-c", "user.email=1950641438@qq.com", "commit", "-m", msg)
+    pull = git("pull", "--rebase", "origin", "main")
+    print(f"$ git pull --rebase -> {pull.returncode}")
+    if pull.returncode != 0:
+        git("rebase", "--abort")
+        print((pull.stdout + pull.stderr)[-300:])
+        print(f"rebase 失败，放弃本次更新（{out.name}）")
+        return 1
+    push = git("push", "origin", "main")
+    print(f"$ git push -> {push.returncode}")
+    if push.returncode != 0:
         print((push.stdout + push.stderr)[-300:])
-    print(f"重试 {attempts} 次仍未推送成功")
-    return 1
+        print("push 失败，放弃本次更新")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
