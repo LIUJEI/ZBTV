@@ -1,5 +1,5 @@
 🇨🇳魔盒直播,#genre#
-2027/01/02 05:30,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
+2027/01/02 09:29,https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=09cf8086977a85d013f2ccb5025b7d&i=0
 CCTV1,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=09cf8086977a85d013f2ccb5025b7d&i=1
 CCTV2,http://smzb.bypbwxx.top/zhibo/shengma/zhibojm.php?token=214effff593b40fe7c91d7886bcf45&i=0
