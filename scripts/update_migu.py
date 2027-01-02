@@ -1,7 +1,7 @@
 ﻿#!/usr/bin/env python3
-"""用 Supprise0901/TVBox_live 的「组播线路」段刷新 🇹🇼咪咕直播 分类。
+"""用 Supprise0901/TVBox_live 的「🇨🇳组播线路」段刷新 🇹🇼咪咕直播 分类。
 流程：下载源站 live.txt（直连失败走代理）
-     → 取「组播线路」段（全是 miguvideo 线路）
+     → 取「🇨🇳组播线路」段（全是 miguvideo 线路）
      → 按 url 去重
      → 整组替换 live/live.txt 的 🇹🇼咪咕直播，重建后推送
 源站每小时 :05 滚更 miguvideo token，token 有效期约 11 小时，所以靠定时任务持续换新。
@@ -27,7 +27,7 @@ SRC_URLS = [
     "https://raw.githubusercontent.com/Supprise0901/TVBox_live/refs/heads/main/live.txt",
     "https://g.blfrp.cn/https://raw.githubusercontent.com/Supprise0901/TVBox_live/refs/heads/main/live.txt",
 ]
-TAKE_GROUP = "组播线路"
+TAKE_GROUP = "组播线路"  # 源站分类名：🇨🇳组播线路,#genre#
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
