@@ -73,7 +73,7 @@ python scripts\fetch_epg.py
 | `🇹🇼咪咕直播` | `update-migu.yml` | 每天 4 次（北京 02:45/08:45/14:45/20:45） | 拉 TVBox_live 的「🇨🇳组播线路」段（miguvideo token）+ 按 url 去重，整组替换 |
 | `🇹🇼IPTV4直播` | `update-iptv4.yml` | 每天 1 次（北京 11:10） | 拉 kakaxi IPTV4 源 + 测速，固定频道表、每频道留最快 10 条 |
 
-注：以上为 cron 计划时间（UTC 换算成北京时间），GitHub Actions 的 schedule 实际触发可能延迟数十分钟到数小时。
+注：以上是 cron 计划时间（UTC 换算成北京时间），不是实际落地时间。实测该仓库的 GitHub 定时派发会晚 1~8 小时（近期三个任务基本都偏后 5~8 小时，且每天抖动 1~2 小时），所以上表只能当触发顺序参考；真实更新时间以 `live.txt` 各分区首行的时间戳为准。想准点只能绕开 GitHub cron（外部接口触发或本机计划任务），目前接受延迟。
 
 `🇨🇳魔盒直播` 由 `update-shenma.yml` 每天 4 次自动更新（`.github/workflows/update-shenma.yml`）：
 
